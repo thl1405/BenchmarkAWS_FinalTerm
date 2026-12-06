@@ -1,65 +1,82 @@
-"""Generate a clean, overlap-free system architecture diagram PNG."""
+"""Generate a clean, minimalist system architecture diagram PNG matching WeatherAWS_FinalTerm style."""
 
 from pathlib import Path
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch
 
 
-def draw_box(ax, x, y, w, h, title, subtitle, facecolor, edgecolor="#1F3A52"):
-    # Note: pad=0 so exact bounds are (x, y) to (x+w, y+h)
+def draw_box(ax, x, y, w, h, title, line1, line2):
     box = FancyBboxPatch(
         (x, y),
         w,
         h,
-        boxstyle="round,pad=0.0,rounding_size=0.02",
-        linewidth=1.8,
-        edgecolor=edgecolor,
-        facecolor=facecolor,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
+        linewidth=1.6,
+        edgecolor="#1E293B",
+        facecolor="#FFFFFF",
     )
     ax.add_patch(box)
     ax.text(
         x + w / 2,
-        y + h * 0.68,
+        y + h * 0.72,
         title,
         ha="center",
         va="center",
-        fontsize=10.5,
+        fontsize=12.0,
         fontweight="bold",
+        fontfamily="serif",
         color="#0F172A",
     )
     ax.text(
         x + w / 2,
-        y + h * 0.30,
-        subtitle,
+        y + h * 0.44,
+        line1,
         ha="center",
         va="center",
-        fontsize=8.2,
+        fontsize=9.8,
+        fontfamily="serif",
+        color="#1E293B",
+    )
+    ax.text(
+        x + w / 2,
+        y + h * 0.21,
+        line2,
+        ha="center",
+        va="center",
+        fontsize=9.5,
+        fontfamily="serif",
         color="#334155",
-        linespacing=1.35,
     )
 
 
-def draw_arrow(ax, x1, y1, x2, y2, label="", dx_label=0.0, dy_label=0.02, rad=0.0):
-    arrow = FancyArrowPatch(
-        (x1, y1),
-        (x2, y2),
-        connectionstyle=f"arc3,rad={rad}",
-        arrowstyle="-|>,head_width=0.35,head_length=0.55",
-        linewidth=1.6,
-        color="#334155",
+def draw_ortho_arrow(ax, points, label="", label_pos=None):
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    if len(points) > 2:
+        ax.plot(xs[:-1], ys[:-1], color="#1E293B", linewidth=1.4, solid_capstyle="butt")
+    ax.annotate(
+        "",
+        xy=points[-1],
+        xytext=points[-2],
+        arrowprops=dict(
+            arrowstyle="-|>,head_width=0.32,head_length=0.50",
+            color="#1E293B",
+            lw=1.4,
+            shrinkA=0,
+            shrinkB=0,
+        ),
     )
-    ax.add_patch(arrow)
-    if label:
+    if label and label_pos:
         ax.text(
-            (x1 + x2) / 2 + dx_label,
-            (y1 + y2) / 2 + dy_label,
+            label_pos[0],
+            label_pos[1],
             label,
             ha="center",
             va="center",
-            fontsize=8.0,
-            fontweight="semibold",
-            color="#334155",
-            bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFFBF7", edgecolor="none", alpha=0.9),
+            fontsize=9.2,
+            fontfamily="serif",
+            color="#1E293B",
+            bbox=dict(boxstyle="square,pad=0.15", facecolor="#FFFFFF", edgecolor="none"),
         )
 
 
@@ -67,7 +84,9 @@ def main():
     out_path = Path(__file__).resolve().parents[2] / "docs" / "architecture.png"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    fig, ax = plt.subplots(figsize=(15, 8.2), dpi=180)
+    fig, ax = plt.subplots(figsize=(12.5, 9.2), dpi=180)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
     ax.set_xlim(0, 1.0)
     ax.set_ylim(0, 1.0)
     ax.axis("off")
@@ -76,88 +95,144 @@ def main():
     ax.text(
         0.5,
         0.955,
-        "AWS Data Formats & Compression Benchmarking Architecture",
+        "KIẾN TRÚC VÀ LUỒNG DỮ LIỆU",
         ha="center",
         va="center",
-        fontsize=15.5,
+        fontsize=17,
         fontweight="bold",
+        fontfamily="serif",
         color="#0F172A",
     )
+
+    # Column geometry (3 equal columns)
+    w = 0.28
+    h = 0.145
+    c1, c2, c3 = 0.04, 0.36, 0.68
+    r1, r2, r3 = 0.74, 0.44, 0.14
+
+    # Row 1: Raw Data -> S3 Raw -> Glue ETL
+    draw_box(
+        ax, c1, r1, w, h,
+        "Tập dữ liệu gốc",
+        "Giao dịch 12 cột (≤ 10 GB)",
+        "CSV nguồn & mẫu baseline",
+    )
+    draw_box(
+        ax, c2, r1, w, h,
+        "Amazon S3 (Raw)",
+        "benchmark-raw-24110275",
+        "AES256 · Block Public Access",
+    )
+    draw_box(
+        ax, c3, r1, w, h,
+        "AWS Glue ETL (Tuần 2)",
+        "PySpark · G.1X · LabRole",
+        "Chuyển 5 định dạng × 3 nén",
+    )
+
+    # Row 2: Glue Catalog | S3 Processed | CloudWatch
+    draw_box(
+        ax, c1, r2, w, h,
+        "AWS Glue Data Catalog",
+        "Database: benchmark_formats_db",
+        "Quản lý lược đồ & phân vùng",
+    )
+    draw_box(
+        ax, c2, r2, w, h,
+        "Amazon S3 (Processed)",
+        "benchmark-processed-24110275",
+        "CSV, JSON, Parquet, ORC, Avro",
+    )
+    draw_box(
+        ax, c3, r2, w, h,
+        "Amazon CloudWatch",
+        "Logs, metrics thực thi",
+        "Thời gian chạy & lỗi hệ thống",
+    )
+
+    # Row 3: S3 Results | Amazon Athena | Plain-text Learner Lab constraints
+    draw_box(
+        ax, c1, r3, w, h,
+        "Amazon S3 (Results)",
+        "benchmark-athena-results-24110275",
+        "Lưu CSV kết quả truy vấn",
+    )
+    draw_box(
+        ax, c2, r3, w, h,
+        "Amazon Athena",
+        "Workgroup: benchmark-wg (1 GiB)",
+        "SQL → Time & Data Scanned",
+    )
+
     ax.text(
-        0.5,
-        0.918,
-        "Tran Huu Loc (24110275)  |  Cloud Computing (Group: Data & Analytics)  |  S3 + AWS Glue + Amazon Athena",
+        c3 + w / 2,
+        r3 + h * 0.50,
+        "Quy định AWS Learner Lab:\nVùng us-east-1 · IAM LabRole\n4 Tags (Project, Owner, ...)\nGiới hạn quét: 1 GiB / truy vấn",
         ha="center",
         va="center",
-        fontsize=9.8,
-        color="#475569",
+        fontsize=10.0,
+        fontfamily="serif",
+        color="#0F172A",
+        linespacing=1.45,
     )
 
-    # AWS Learner Lab boundary
-    outer = FancyBboxPatch(
-        (0.03, 0.04),
-        0.94,
-        0.84,
-        boxstyle="round,pad=0.0,rounding_size=0.02",
-        linewidth=1.5,
-        linestyle="--",
-        edgecolor="#EA580C",
-        facecolor="#FFFBF7",
+    # Clean orthogonal arrows (Row 1)
+    draw_ortho_arrow(ax, [(c1 + w, r1 + h / 2), (c2, r1 + h / 2)])
+    draw_ortho_arrow(ax, [(c2 + w, r1 + h / 2), (c3, r1 + h / 2)])
+
+    # Row 1 -> Row 2 (parallel stepped arrows, zero crossings)
+    draw_ortho_arrow(
+        ax,
+        [(c2 + w * 0.35, r1), (c2 + w * 0.35, 0.66), (c1 + w * 0.50, 0.66), (c1 + w * 0.50, r2 + h)],
+        label="Lược đồ raw",
+        label_pos=(c1 + w * 0.85, 0.66),
     )
-    ax.add_patch(outer)
+    draw_ortho_arrow(
+        ax,
+        [(c3 + w * 0.35, r1), (c3 + w * 0.35, 0.66), (c2 + w * 0.50, 0.66), (c2 + w * 0.50, r2 + h)],
+        label="Ghi dữ liệu",
+        label_pos=(c2 + w * 0.85, 0.66),
+    )
+    draw_ortho_arrow(
+        ax,
+        [(c3 + w * 0.65, r1), (c3 + w * 0.65, r2 + h)],
+    )
+
+    # Row 2 horizontal: S3 Processed -> Glue Catalog
+    draw_ortho_arrow(ax, [(c2, r2 + h / 2), (c1 + w, r2 + h / 2)])
+
+    # Row 2 -> Row 3
+    draw_ortho_arrow(
+        ax,
+        [(c1 + w * 0.50, r2), (c1 + w * 0.50, 0.36), (c2 + w * 0.30, 0.36), (c2 + w * 0.30, r3 + h)],
+        label="Metadata",
+        label_pos=(c1 + w * 0.85, 0.36),
+    )
+    draw_ortho_arrow(
+        ax,
+        [(c2 + w * 0.60, r2), (c2 + w * 0.60, r3 + h)],
+        label="Đọc dữ liệu S3",
+        label_pos=(c2 + w * 0.60, 0.36),
+    )
+    # Athena -> S3 Results
+    draw_ortho_arrow(ax, [(c2, r3 + h / 2), (c1 + w, r3 + h / 2)])
+
+    # Footer caption
     ax.text(
-        0.05,
-        0.85,
-        "AWS Academy Learner Lab  |  Region: us-east-1  |  IAM Role: LabRole  |  Tags: Project=BenchmarkDataFormats, Owner=24110275",
-        fontsize=9.5,
-        fontweight="bold",
-        color="#C2410C",
+        0.5,
+        0.045,
+        "Luồng thiết kế; số liệu quan sát được trình bày trong các bảng báo cáo.",
+        ha="center",
         va="center",
-    )
-
-    # Row 1 (y=0.58, h=0.20)
-    draw_box(ax, 0.05, 0.58, 0.17, 0.20, "1. Raw Dataset", "Single Dataset <= 10 GB\n(CSV Baseline)", "#E2E8F0", "#475569")
-    draw_box(ax, 0.29, 0.58, 0.18, 0.20, "2. Amazon S3 (Raw)", "benchmark-raw-24110275\nAES256 + Block Public Access", "#DCFCE7", "#15803D")
-    draw_box(ax, 0.54, 0.58, 0.18, 0.20, "3. AWS Glue ETL", "PySpark Jobs (G.1X, LabRole)\n5 Formats x 3 Compressions\n+ Partitioning (Week 2)", "#EDE9FE", "#6D28D9")
-    draw_box(ax, 0.78, 0.58, 0.17, 0.20, "4. S3 (Processed)", "benchmark-processed-24110275\nCSV, JSON, Parquet, ORC, Avro", "#DCFCE7", "#15803D")
-
-    draw_arrow(ax, 0.22, 0.68, 0.29, 0.68, "Upload", dy_label=0.025)
-    draw_arrow(ax, 0.47, 0.68, 0.54, 0.68, "Read", dy_label=0.025)
-    draw_arrow(ax, 0.72, 0.68, 0.78, 0.68, "Write", dy_label=0.025)
-
-    # Row 2 (y=0.28, h=0.18)
-    draw_box(ax, 0.29, 0.27, 0.18, 0.18, "5. Glue Data Catalog", "DB: benchmark_formats_db\nCrawler & Table Schemas", "#EDE9FE", "#6D28D9")
-    draw_box(ax, 0.54, 0.27, 0.18, 0.18, "6. Amazon Athena", "Workgroup: benchmark-wg\nScan Limit: 1 GB / Query\n>= 8 SQL Queries", "#DBEAFE", "#1D4ED8")
-    draw_box(ax, 0.78, 0.27, 0.17, 0.18, "7. S3 Query Results", "benchmark-athena-\nresults-24110275\nCSV Query Outputs", "#DCFCE7", "#15803D")
-
-    # Row 3 (y=0.08, h=0.12)
-    draw_box(ax, 0.54, 0.09, 0.41, 0.11, "8. CloudWatch Monitoring & Benchmark Analysis", "Execution Time (ms)  |  Data Scanned (Bytes)  |  S3 Storage Size  |  Estimated Cost", "#FEF3C7", "#B45309")
-
-    # Clean non-crossing arrows from Row 1 to Row 2 & Row 3
-    draw_arrow(ax, 0.38, 0.58, 0.38, 0.45, "Catalog Raw", dx_label=-0.045, dy_label=0.0)
-    draw_arrow(ax, 0.865, 0.58, 0.66, 0.45, "Query Data", dx_label=0.03, dy_label=0.01)
-    draw_arrow(ax, 0.63, 0.58, 0.44, 0.45, "Register Schema", dx_label=-0.02, dy_label=0.015)
-    draw_arrow(ax, 0.47, 0.36, 0.54, 0.36, "Metadata", dy_label=0.025)
-    draw_arrow(ax, 0.72, 0.36, 0.78, 0.36, "Save CSV", dy_label=0.025)
-    draw_arrow(ax, 0.63, 0.27, 0.63, 0.20, "Metrics", dx_label=-0.035, dy_label=0.0)
-    draw_arrow(ax, 0.865, 0.27, 0.865, 0.20, "Export CSV", dx_label=0.045, dy_label=0.0)
-
-    # Governance note on bottom left
-    ax.text(
-        0.05,
-        0.145,
-        "Governance & Cost Control:\n- Enforced Scan Cutoff (1 GB/query)\n- S3 AES256 + Block Public Access\n- Glue Max Concurrency = 1 (G.1X)",
-        ha="left",
-        va="center",
-        fontsize=8.3,
-        color="#475569",
-        bbox=dict(boxstyle="round,pad=0.4", facecolor="#F8FAFC", edgecolor="#CBD5E1"),
+        fontsize=10.5,
+        fontfamily="serif",
+        color="#1E293B",
     )
 
     plt.tight_layout()
-    plt.savefig(out_path, dpi=180, bbox_inches="tight")
+    plt.savefig(out_path, dpi=180, bbox_inches="tight", facecolor="#FFFFFF")
     plt.close(fig)
-    print(f"Saved architecture diagram to: {out_path}")
+    print(f"Saved clean minimalist architecture diagram to: {out_path}")
 
 
 if __name__ == "__main__":
