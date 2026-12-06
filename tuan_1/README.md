@@ -75,4 +75,5 @@ Tuần 1 đã hoàn tất dựng hạ tầng AWS thật (S3, Glue Data Catalog, 
 - **6 tệp CSV kết quả và bảng đo hiệu năng Athena Tuần 1:** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/results/athena_baseline](https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/results/athena_baseline)
 - **4 biểu đồ PNG Tuần 1:** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/results/charts](https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/results/charts)
 - **Nhật ký và giờ công Tuần 1 (9,5 giờ):** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/blob/main/tuan_1/docs/WORKLOG.md](https://github.com/thl1405/BenchmarkAWS_FinalTerm/blob/main/tuan_1/docs/WORKLOG.md)
+- **6 ảnh chụp AWS Console & snapshot CLI (S3, Glue, Athena, Account `2464-0900-2077`):** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/evidence](https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/evidence)
 - **Mã nguồn dựng hạ tầng & benchmark baseline:** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/scripts](https://github.com/thl1405/BenchmarkAWS_FinalTerm/tree/main/tuan_1/scripts)
