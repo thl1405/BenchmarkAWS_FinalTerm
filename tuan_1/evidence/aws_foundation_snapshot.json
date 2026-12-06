@@ -1,0 +1,207 @@
+﻿{
+    "captured_at_local":  "2026-12-06 15:58:40 +07:00",
+    "region":  "us-east-1",
+    "student_name":  "Tran Huu Loc",
+    "student_id":  "24110275",
+    "caller_identity":  {
+                            "UserId":  "AROATSXY67RO2UX4CFJ2C:user5668065=24110275@student.hcmute.edu.vn",
+                            "Account":  "246409002077",
+                            "Arn":  "arn:aws:sts::246409002077:assumed-role/voclabs/user5668065=24110275@student.hcmute.edu.vn"
+                        },
+    "iam_role":  {
+                     "RoleName":  "LabRole",
+                     "Arn":  "arn:aws:iam::246409002077:role/LabRole"
+                 },
+    "s3_buckets":  [
+                       {
+                           "bucket":  "benchmark-raw-24110275",
+                           "public_access_block":  {
+                                                       "BlockPublicAcls":  true,
+                                                       "IgnorePublicAcls":  true,
+                                                       "BlockPublicPolicy":  true,
+                                                       "RestrictPublicBuckets":  true
+                                                   },
+                           "encryption":  [
+                                              {
+                                                  "ApplyServerSideEncryptionByDefault":  {
+                                                                                             "SSEAlgorithm":  "AES256"
+                                                                                         },
+                                                  "BucketKeyEnabled":  false,
+                                                  "BlockedEncryptionTypes":  {
+                                                                                 "EncryptionType":  [
+                                                                                                        "SSE-C"
+                                                                                                    ]
+                                                                             }
+                                              }
+                                          ],
+                           "tags":  [
+                                        {
+                                            "Key":  "Project",
+                                            "Value":  "BenchmarkDataFormats"
+                                        },
+                                        {
+                                            "Key":  "Environment",
+                                            "Value":  "LearnerLab"
+                                        },
+                                        {
+                                            "Key":  "Owner",
+                                            "Value":  "24110275"
+                                        },
+                                        {
+                                            "Key":  "Week",
+                                            "Value":  "Week1"
+                                        }
+                                    ]
+                       },
+                       {
+                           "bucket":  "benchmark-processed-24110275",
+                           "public_access_block":  {
+                                                       "BlockPublicAcls":  true,
+                                                       "IgnorePublicAcls":  true,
+                                                       "BlockPublicPolicy":  true,
+                                                       "RestrictPublicBuckets":  true
+                                                   },
+                           "encryption":  [
+                                              {
+                                                  "ApplyServerSideEncryptionByDefault":  {
+                                                                                             "SSEAlgorithm":  "AES256"
+                                                                                         },
+                                                  "BucketKeyEnabled":  false,
+                                                  "BlockedEncryptionTypes":  {
+                                                                                 "EncryptionType":  [
+                                                                                                        "SSE-C"
+                                                                                                    ]
+                                                                             }
+                                              }
+                                          ],
+                           "tags":  [
+                                        {
+                                            "Key":  "Project",
+                                            "Value":  "BenchmarkDataFormats"
+                                        },
+                                        {
+                                            "Key":  "Environment",
+                                            "Value":  "LearnerLab"
+                                        },
+                                        {
+                                            "Key":  "Owner",
+                                            "Value":  "24110275"
+                                        },
+                                        {
+                                            "Key":  "Week",
+                                            "Value":  "Week1"
+                                        }
+                                    ]
+                       },
+                       {
+                           "bucket":  "benchmark-athena-results-24110275",
+                           "public_access_block":  {
+                                                       "BlockPublicAcls":  true,
+                                                       "IgnorePublicAcls":  true,
+                                                       "BlockPublicPolicy":  true,
+                                                       "RestrictPublicBuckets":  true
+                                                   },
+                           "encryption":  [
+                                              {
+                                                  "ApplyServerSideEncryptionByDefault":  {
+                                                                                             "SSEAlgorithm":  "AES256"
+                                                                                         },
+                                                  "BucketKeyEnabled":  false,
+                                                  "BlockedEncryptionTypes":  {
+                                                                                 "EncryptionType":  [
+                                                                                                        "SSE-C"
+                                                                                                    ]
+                                                                             }
+                                              }
+                                          ],
+                           "tags":  [
+                                        {
+                                            "Key":  "Project",
+                                            "Value":  "BenchmarkDataFormats"
+                                        },
+                                        {
+                                            "Key":  "Environment",
+                                            "Value":  "LearnerLab"
+                                        },
+                                        {
+                                            "Key":  "Owner",
+                                            "Value":  "24110275"
+                                        },
+                                        {
+                                            "Key":  "Week",
+                                            "Value":  "Week1"
+                                        }
+                                    ]
+                       }
+                   ],
+    "glue_database":  {
+                          "tags":  {
+                                       "Project":  "BenchmarkDataFormats",
+                                       "Environment":  "LearnerLab",
+                                       "Owner":  "24110275",
+                                       "Week":  "Week1"
+                                   },
+                          "database":  {
+                                           "Name":  "benchmark_formats_db",
+                                           "Description":  "Benchmarking CSV, JSON, Parquet, ORC, Avro and Compression (Owner: 24110275)",
+                                           "CreateTime":  "2026-12-06T15:55:25+07:00",
+                                           "CreateTableDefaultPermissions":  [
+                                                                                 {
+                                                                                     "Principal":  {
+                                                                                                       "DataLakePrincipalIdentifier":  "IAM_ALLOWED_PRINCIPALS"
+                                                                                                   },
+                                                                                     "Permissions":  [
+                                                                                                         "ALL"
+                                                                                                     ]
+                                                                                 }
+                                                                             ],
+                                           "CatalogId":  "246409002077"
+                                       }
+                      },
+    "athena_workgroup":  {
+                             "tags":  [
+                                          {
+                                              "Key":  "Project",
+                                              "Value":  "BenchmarkDataFormats"
+                                          },
+                                          {
+                                              "Key":  "Environment",
+                                              "Value":  "LearnerLab"
+                                          },
+                                          {
+                                              "Key":  "Owner",
+                                              "Value":  "24110275"
+                                          },
+                                          {
+                                              "Key":  "Week",
+                                              "Value":  "Week1"
+                                          }
+                                      ],
+                             "workgroup":  {
+                                               "Name":  "benchmark-wg",
+                                               "State":  "ENABLED",
+                                               "Configuration":  {
+                                                                     "ResultConfiguration":  {
+                                                                                                 "OutputLocation":  "s3://benchmark-athena-results-24110275/queries/"
+                                                                                             },
+                                                                     "EnforceWorkGroupConfiguration":  true,
+                                                                     "PublishCloudWatchMetricsEnabled":  true,
+                                                                     "BytesScannedCutoffPerQuery":  1073741824,
+                                                                     "RequesterPaysEnabled":  false,
+                                                                     "EngineVersion":  {
+                                                                                           "SelectedEngineVersion":  "AUTO",
+                                                                                           "EffectiveEngineVersion":  "Athena engine version 3"
+                                                                                       },
+                                                                     "EnableMinimumEncryptionConfiguration":  false,
+                                                                     "SystemTableStatuses":  [
+                                                                                                 {
+                                                                                                     "TableName":  "QUERY_EXECUTIONS",
+                                                                                                     "Enabled":  false
+                                                                                                 }
+                                                                                             ]
+                                                                 },
+                                               "Description":  "Workgroup for Data Formats Benchmark with 1GB scan-size limit",
+                                               "CreationTime":  "2026-12-06T15:55:30.425000+07:00"
+                                           }
+                         }
+}

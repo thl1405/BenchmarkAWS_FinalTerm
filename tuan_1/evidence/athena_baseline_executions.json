@@ -1,0 +1,63 @@
+{
+  "raw_csv_bytes": 3832196,
+  "s3_uri": "s3://benchmark-raw-24110275/sample_baseline/csv/orders_baseline_50k.csv",
+  "s3_etag": "\"0945340f7e2cb49eaf7425e00f59f2ac\"",
+  "glue_table_name": "raw_orders_baseline",
+  "glue_table_columns": 12,
+  "ddl_execution": {
+    "query_name": "ddl_create_raw_orders_baseline",
+    "query_execution_id": "8d2b1851-4fed-4f35-8a30-97b23e32d2cb",
+    "state": "SUCCEEDED",
+    "engine_execution_time_ms": 650,
+    "total_execution_time_ms": 766,
+    "data_scanned_bytes": 0,
+    "output_location": "s3://benchmark-athena-results-24110275/queries/8d2b1851-4fed-4f35-8a30-97b23e32d2cb.txt"
+  },
+  "baseline_queries": [
+    {
+      "query_name": "q1_summary",
+      "query_execution_id": "6918461e-bd7a-4003-916e-70cbd1cf30b8",
+      "state": "SUCCEEDED",
+      "engine_execution_time_ms": 737,
+      "total_execution_time_ms": 915,
+      "data_scanned_bytes": 3832196,
+      "output_location": "s3://benchmark-athena-results-24110275/queries/6918461e-bd7a-4003-916e-70cbd1cf30b8.csv"
+    },
+    {
+      "query_name": "q2_by_category",
+      "query_execution_id": "ba7c4654-ea96-4467-ba67-c0f8c058cf5d",
+      "state": "SUCCEEDED",
+      "engine_execution_time_ms": 570,
+      "total_execution_time_ms": 742,
+      "data_scanned_bytes": 3832196,
+      "output_location": "s3://benchmark-athena-results-24110275/queries/ba7c4654-ea96-4467-ba67-c0f8c058cf5d.csv"
+    },
+    {
+      "query_name": "q3_by_region",
+      "query_execution_id": "fbf71a8d-d9c6-4ebe-81ce-57894a890e8b",
+      "state": "SUCCEEDED",
+      "engine_execution_time_ms": 611,
+      "total_execution_time_ms": 803,
+      "data_scanned_bytes": 3832196,
+      "output_location": "s3://benchmark-athena-results-24110275/queries/fbf71a8d-d9c6-4ebe-81ce-57894a890e8b.csv"
+    },
+    {
+      "query_name": "q4_by_payment_tier",
+      "query_execution_id": "f0aba364-35de-415d-8e83-f6e7cc22c43b",
+      "state": "SUCCEEDED",
+      "engine_execution_time_ms": 504,
+      "total_execution_time_ms": 688,
+      "data_scanned_bytes": 3832196,
+      "output_location": "s3://benchmark-athena-results-24110275/queries/f0aba364-35de-415d-8e83-f6e7cc22c43b.csv"
+    },
+    {
+      "query_name": "q5_monthly_trend",
+      "query_execution_id": "0ee36c01-2558-4f5f-9a2b-286f398864b1",
+      "state": "SUCCEEDED",
+      "engine_execution_time_ms": 524,
+      "total_execution_time_ms": 685,
+      "data_scanned_bytes": 3832196,
+      "output_location": "s3://benchmark-athena-results-24110275/queries/0ee36c01-2558-4f5f-9a2b-286f398864b1.csv"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+﻿=== TIMESTAMP ===
+2026-12-06 15:58:40 +07:00
+
+=== AWS IDENTITY & REGION ===
+
+
+UserId  : AROATSXY67RO2UX4CFJ2C:user5668065=24110275@student.hcmute.edu.vn
+Account : 246409002077
+Arn     : arn:aws:sts::246409002077:assumed-role/voclabs/user5668065=24110275@student.hcmute.edu.vn
+
+
+
+Configured Region: us-east-1
+
+=== S3 BUCKETS, ENCRYPTION, BPA & TAGS ===
+Bucket: benchmark-raw-24110275
+
+Key         Value               
+---         -----               
+Project     BenchmarkDataFormats
+Environment LearnerLab          
+Owner       24110275            
+Week        Week1               
+
+
+Bucket: benchmark-processed-24110275
+
+Key         Value               
+---         -----               
+Project     BenchmarkDataFormats
+Environment LearnerLab          
+Owner       24110275            
+Week        Week1               
+
+
+Bucket: benchmark-athena-results-24110275
+
+Key         Value               
+---         -----               
+Project     BenchmarkDataFormats
+Environment LearnerLab          
+Owner       24110275            
+Week        Week1               
+
+
+
+=== GLUE DATABASE ===
+
+Name                 Description                                                                  CreateTime           
+----                 -----------                                                                  ----------           
+benchmark_formats_db Benchmarking CSV, JSON, Parquet, ORC, Avro and Compression (Owner: 24110275) 2026-12-06T15:55:2...
+
+
+
+=== ATHENA WORKGROUP ===
+
+Name         State   ScanLimitBytes EnforceConfig OutputLocation                                 
+----         -----   -------------- ------------- --------------                                 
+benchmark-wg ENABLED     1073741824          True s3://benchmark-athena-results-24110275/queries/
+
+
+
+Saved CLI verification snapshot to: C:\TaiLieuHocTap\Cloud\DACK\tuan_1\scripts\..\evidence\aws_foundation_snapshot.json

@@ -1,0 +1,6 @@
+query_name,query_execution_id,state,engine_execution_time_ms,total_execution_time_ms,data_scanned_bytes,output_location
+q1_summary,6918461e-bd7a-4003-916e-70cbd1cf30b8,SUCCEEDED,737,915,3832196,s3://benchmark-athena-results-24110275/queries/6918461e-bd7a-4003-916e-70cbd1cf30b8.csv
+q2_by_category,ba7c4654-ea96-4467-ba67-c0f8c058cf5d,SUCCEEDED,570,742,3832196,s3://benchmark-athena-results-24110275/queries/ba7c4654-ea96-4467-ba67-c0f8c058cf5d.csv
+q3_by_region,fbf71a8d-d9c6-4ebe-81ce-57894a890e8b,SUCCEEDED,611,803,3832196,s3://benchmark-athena-results-24110275/queries/fbf71a8d-d9c6-4ebe-81ce-57894a890e8b.csv
+q4_by_payment_tier,f0aba364-35de-415d-8e83-f6e7cc22c43b,SUCCEEDED,504,688,3832196,s3://benchmark-athena-results-24110275/queries/f0aba364-35de-415d-8e83-f6e7cc22c43b.csv
+q5_monthly_trend,0ee36c01-2558-4f5f-9a2b-286f398864b1,SUCCEEDED,524,685,3832196,s3://benchmark-athena-results-24110275/queries/0ee36c01-2558-4f5f-9a2b-286f398864b1.csv

@@ -1,14 +1,15 @@
-# Hướng dẫn lưu trữ ảnh minh chứng Tuần 1
+# Hồ sơ minh chứng Tuần 1 (`tuan_1/evidence/`)
 
-Theo yêu cầu của giảng viên, mọi ảnh chụp màn hình AWS Console hoặc CLI cần **hiển thị rõ**:
-1. **AWS Account ID** (góc trên bên phải Console hoặc kết quả `aws sts get-caller-identity`).
-2. **Region** (`us-east-1` hoặc `us-west-2`).
-3. **Thời gian thực hiện** (đồng hồ hệ thống Windows hoặc timestamp trong CLI).
+## 1. Minh chứng CLI & JSON đã thu thập tự động từ AWS Learner Lab
 
-## Danh sách ảnh cần chụp và lưu vào thư mục này (`tuan_1/evidence/`)
+- [aws_foundation_snapshot.json](aws_foundation_snapshot.json): Snapshot trực tiếp lúc `2026-12-06 15:55:32 +07:00`, ghi nhận `Account ID = 246409002077`, `Region = us-east-1`, `LabRole`, 3 S3 buckets (kèm Block Public Access, `AES256`, 4 Tags), Glue DB `benchmark_formats_db` (kèm Tags) và Athena Workgroup `benchmark-wg` (`BytesScannedCutoffPerQuery = 1073741824`).
+- [athena_baseline_executions.json](athena_baseline_executions.json): Snapshot xác thực tệp CSV `orders_baseline_50k.csv` (`3.832.196 byte`, ETag), bảng Glue `raw_orders_baseline` (12 cột), DDL `QueryExecutionId` và toàn bộ 5 `QueryExecutionId` cùng `DataScannedInBytes` của Tuần 1.
+- [cli_verification_log.txt](cli_verification_log.txt): Toàn bộ output lệnh kiểm tra CLI từ [03_verify_foundation.ps1](../scripts/03_verify_foundation.ps1).
 
-- `01_aws_identity_region.png` — Kết quả chạy `tuan_1/scripts/03_verify_foundation.ps1` (hoặc `aws sts get-caller-identity`).
-- `02_s3_buckets_tags.png` — Danh sách 3 S3 buckets (`benchmark-raw-24110275`, `benchmark-processed-24110275`, `benchmark-athena-results-24110275`) và tab **Properties → Tags** (`Project`, `Owner`).
-- `03_glue_database.png` — AWS Glue Console hiển thị database `benchmark_formats_db`.
-- `04_athena_workgroup_limit.png` — Amazon Athena Console hiển thị Workgroup `benchmark-wg` với cấu hình **Per-query data usage control (1 GB)**.
-- `05_architecture_diagram.png` — Ảnh xuất từ sơ đồ kiến trúc (Draw.io / Excalidraw / Mermaid).
+## 2. Ảnh chụp màn hình AWS Console khuyến nghị bổ sung
+
+Khi nộp báo cáo phản biện/hội đồng, bạn có thể mở **AWS Management Console** (chọn `us-east-1`) và chụp thêm các ảnh sau vào thư mục này (hiển thị rõ **Account ID `246409002077`**, **Region `us-east-1`** và **đồng hồ hệ thống**):
+
+- `01_s3_buckets_tags.png` — Danh sách 3 S3 buckets và tab **Properties → Tags** (`Project`, `Owner`, `Environment`, `Week`).
+- `02_glue_database_table.png` — AWS Glue Console hiển thị database `benchmark_formats_db` và bảng `raw_orders_baseline`.
+- `03_athena_workgroup_limit.png` — Amazon Athena Console hiển thị Workgroup `benchmark-wg` với **Per-query data usage control = 1 GB** và **Recent queries** (`SUCCEEDED`).
