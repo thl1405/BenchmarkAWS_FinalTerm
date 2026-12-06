@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+venv/
+.venv/
+
+# AWS & Credentials (CRITICAL)
+credentials
+credentials.ini
+*.pem
+*.key
+.aws/
+token_*.txt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
+*.swp
+
+# Temporary artifacts and large local raw datasets
+*.tmp
+tuan_1/data_local/
+tuan_2/data_local/
