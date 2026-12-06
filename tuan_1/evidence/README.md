@@ -13,4 +13,4 @@
 - [03_glue_table_overview.jpg](03_glue_table_overview.jpg): AWS Glue Catalog Explorer hiển thị database `benchmark_formats_db`, bảng `raw_orders_baseline` và Location S3.
 - [04_glue_table_schema.jpg](04_glue_table_schema.jpg): Chi tiết Schema 12 cột (`order_id` đến `customer_tier`) của bảng `raw_orders_baseline`.
 - [05_athena_workgroups_list.jpg](05_athena_workgroups_list.jpg): Danh sách Athena Workgroups gồm `benchmark-wg` trạng thái `Turned on`.
-- [06_athena_workgroup_details.jpg](06_athena_workgroup_details.jpg): Chi tiết Workgroup `benchmark-wg` (`Override client side settings: Turned on`, `Publish metrics to Amazon CloudWatch: Turned on`, `Location of query result: s3://benchmark-athena-results-24110275/queries/`, `Created on: 2026-12-06T15:55:30.425+07:00`).
+- [06_athena_workgroup_details.jpg](06_athena_workgroup_details.jpg): Chi tiết Workgroup `benchmark-wg` (`Override client side settings: Turned on`, `Publish metrics to Amazon CloudWatch: Turned on`, `Location of query result: s3://benchmark-athena-results-24110275/queries/`, `Created on: 2026-12-06T15:55:30.425+07:00`) và tab `Execution controls` hiển thị rõ `Data scanned limit: 1 Gigabytes GB`.
