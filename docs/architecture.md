@@ -4,6 +4,8 @@
 
 ![Sơ đồ kiến trúc hệ thống Benchmarking Data Formats trên AWS](architecture.png)
 
+*Hình 1. Sơ đồ kiến trúc và luồng dữ liệu hệ thống Benchmarking Data Formats trên AWS.*
+
 ```mermaid
 flowchart LR
     subgraph Source["1. Nguồn dữ liệu (≤ 10 GB)"]

@@ -22,9 +22,9 @@
 | Nội dung | Kết quả và phạm vi đã kiểm chứng | Hồ sơ đối chiếu |
 | --- | --- | --- |
 | **Tuần 1:** Hạ tầng nền tảng & Baseline CSV | Tạo 3 S3 buckets (BPA 4 cờ, `AES256`, 4 Tags), Glue DB `benchmark_formats_db`, Athena Workgroup `benchmark-wg` (`BytesScannedCutoffPerQuery = 1.073.741.824 byte`); chạy **5/5 truy vấn Athena `SUCCEEDED`** trên `50.000` bản ghi (`3.832.196 byte`/query); lưu 6 ảnh Console, 6 CSV và 4 biểu đồ PNG | [Hồ sơ Tuần 1](tuan_1/README.md) · [Metrics CSV](tuan_1/results/athena_baseline/query_metrics.csv) · [Minh chứng](tuan_1/evidence/) |
-| **Tuần 2:** Glue ETL & chuyển đổi dữ liệu | *Dự kiến 11/12 – 18/12:* Nạp tập dữ liệu benchmark mở rộng lên S3 Raw, chạy Glue Crawler và Glue ETL Jobs (`G.1X`, `Max Concurrency = 1`) chuyển đổi sang 5 định dạng × 3 kiểu nén (có/không partition) | *Đang cập nhật* |
-| **Tuần 3:** Tích hợp, giám sát & IaC | *Dự kiến 18/12 – 25/12:* Tích hợp luồng end-to-end, thiết lập giám sát CloudWatch, rà soát bảo mật và tự động hóa triển khai (IaC) | *Đang cập nhật* |
-| **Tuần 4:** Benchmark tổng thể & báo cáo | *Dự kiến 25/12 – 01/01:* Thực thi ≥ 8 truy vấn trên Athena đo Execution Time & Data Scanned, tối ưu chi phí, dọn dẹp tài nguyên, hoàn thiện báo cáo tổng kết & video demo | *Đang cập nhật* |
+| **Tuần 2:** Glue ETL & chuyển đổi dữ liệu | Dự kiến 11/12 – 18/12: Nạp tập dữ liệu benchmark mở rộng lên S3 Raw, chạy Glue Crawler và Glue ETL Jobs (`G.1X`, `Max Concurrency = 1`) chuyển đổi sang 5 định dạng × 3 kiểu nén (có/không partition) | Đang cập nhật |
+| **Tuần 3:** Tích hợp, giám sát & IaC | Dự kiến 18/12 – 25/12: Tích hợp luồng end-to-end, thiết lập giám sát CloudWatch, rà soát bảo mật và tự động hóa triển khai (IaC) | Đang cập nhật |
+| **Tuần 4:** Benchmark tổng thể & báo cáo | Dự kiến 25/12 – 01/01: Thực thi ≥ 8 truy vấn trên Athena đo Execution Time & Data Scanned, tối ưu chi phí, dọn dẹp tài nguyên, hoàn thiện báo cáo tổng kết & video demo | Đang cập nhật |
 
 ## Điều hướng nhanh
 
@@ -110,7 +110,7 @@ Chi tiết DDL xem tại [create_baseline_table.sql](tuan_1/athena/create_baseli
 
 ## Kết quả Tuần 1
 
-Trong Tuần 1 (`06/12/2026`), hệ thống đã khởi tạo hoàn chỉnh hạ tầng nền tảng tại `us-east-1` (`Account 246409002077`) và chạy phép đo baseline trên tệp `orders_baseline_50k.csv` (**50.000 đơn hàng**, **176.046 sản phẩm**, tổng doanh thu **$25.610.043,38**, kích thước **3.832.196 byte**).
+Trong Tuần 1 (`06/12/2026`), hệ thống đã khởi tạo hoàn chỉnh hạ tầng nền tảng tại `us-east-1` (`Account 246409002077`) và chạy phép đo baseline trên tệp `orders_baseline_50k.csv` (**50.000 đơn hàng**, **176.046 sản phẩm**, tổng doanh thu **25.610.043,38 USD**, kích thước **3.832.196 byte**).
 
 | Tên truy vấn | `QueryExecutionId` | Trạng thái | Engine Time (ms) | Total Time (ms) | Data Scanned (byte) |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -121,6 +121,8 @@ Trong Tuần 1 (`06/12/2026`), hệ thống đã khởi tạo hoàn chỉnh hạ
 | `q5_monthly_trend` | `0ee36c01-2558-4f5f-9a2b-286f398864b1` | `SUCCEEDED` | 524 | 685 | 3.832.196 |
 
 ![Hiệu năng và dung lượng quét 5 truy vấn Athena Tuần 1](tuan_1/results/charts/04_athena_baseline_metrics.png)
+
+*Hình 2. Thời gian thực thi engine và dung lượng quét của 5 truy vấn baseline trên định dạng CSV không nén.*
 
 Cả 5 truy vấn trên định dạng CSV không nén đều phải quét đúng **3.832.196 byte** (100% tệp gốc). Chi tiết 6 tệp CSV kết quả và 4 biểu đồ xem tại [Hồ sơ Tuần 1](tuan_1/README.md).
 

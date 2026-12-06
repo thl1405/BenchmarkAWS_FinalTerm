@@ -30,7 +30,7 @@ Tổng **9,5 giờ** đã được sinh viên xác nhận theo tuần (đạt m�
 
 ## Dữ liệu đầu vào và kết quả baseline Tuần 1
 
-Tập mẫu baseline gồm **50.000 đơn hàng** (`3.832.196` byte ≈ 3,65 MiB) định dạng CSV không nén, 12 cột dữ liệu, lưu tại `s3://benchmark-raw-24110275/sample_baseline/csv/orders_baseline_50k.csv`. Tổng giá trị đơn hàng đạt **$25.610.043,38** (`176.046` sản phẩm, giá trị trung bình **$512,20/đơn**). Nguồn: [q1_summary.csv](results/athena_baseline/q1_summary.csv).
+Tập mẫu baseline gồm **50.000 đơn hàng** (`3.832.196` byte ≈ 3,65 MiB) định dạng CSV không nén, 12 cột dữ liệu, lưu tại `s3://benchmark-raw-24110275/sample_baseline/csv/orders_baseline_50k.csv`. Tổng giá trị đơn hàng đạt **25.610.043,38 USD** (`176.046` sản phẩm, giá trị trung bình **512,20 USD/đơn**). Nguồn: [q1_summary.csv](results/athena_baseline/q1_summary.csv).
 
 | Danh mục (`category`) | Số đơn | Số lượng SP | Doanh thu (USD) | Đơn giá TB (USD) |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,7 +45,11 @@ Nguồn: [q2_by_category.csv](results/athena_baseline/q2_by_category.csv).
 
 ![Doanh thu baseline theo danh mục](results/charts/01_revenue_by_category.png)
 
+*Hình 1. Doanh thu baseline theo 6 danh mục sản phẩm (50.000 đơn hàng).*
+
 ![Thời gian chạy và dung lượng quét của 5 truy vấn baseline CSV](results/charts/04_athena_baseline_metrics.png)
+
+*Hình 2. Thời gian xử lý engine và dung lượng quét của 5 truy vấn baseline CSV.*
 
 Cả **5 truy vấn benchmark baseline** (`q1_summary`, `q2_by_category`, `q3_by_region`, `q4_by_payment_tier`, `q5_monthly_trend`) đều trả trạng thái **`SUCCEEDED`**. Toàn bộ 5 truy vấn đều quét đúng **`3.832.196 byte`** (100% dung lượng tệp CSV gốc) với thời gian xử lý engine từ **`504 ms` đến `737 ms`**. Kết quả này chứng minh đặc trưng của định dạng hướng dòng không nén (Athena phải đọc trọn toàn bộ tệp dù câu SQL chỉ dùng vài cột), làm cơ sở đối chiếu với Parquet/ORC ở Tuần 2–4. Chi tiết xem [query_metrics.csv](results/athena_baseline/query_metrics.csv).
 

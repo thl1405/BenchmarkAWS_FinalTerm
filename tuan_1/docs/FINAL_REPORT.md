@@ -91,7 +91,7 @@ Bảng 3.1. Danh sách 3 S3 buckets đã tạo và kiểm chứng
 
 ### 4.1 Tập dữ liệu mẫu baseline
 
-Tệp `orders_baseline_50k.csv` gồm **50.000 bản ghi** (`3.832.196 byte`, ETag `0945340f7e2cb49eaf7425e00f59f2ac`), mô phỏng giao dịch bán lẻ trong 12 tháng của năm 2025 trên 5 khu vực và 6 ngành hàng. Tổng doanh thu toàn tập mẫu đạt **$25.610.043,38** trên **176.046** sản phẩm bán ra.
+Tệp `orders_baseline_50k.csv` gồm **50.000 bản ghi** (`3.832.196 byte`, ETag `0945340f7e2cb49eaf7425e00f59f2ac`), mô phỏng giao dịch bán lẻ trong 12 tháng của năm 2025 trên 5 khu vực và 6 ngành hàng. Tổng doanh thu toàn tập mẫu đạt **25.610.043,38 USD** trên **176.046** sản phẩm bán ra.
 
 ### 4.2 Kết quả thực thi 5 truy vấn Athena
 
@@ -111,11 +111,19 @@ Bảng 4.1. Chỉ số thực thi 5 truy vấn Athena baseline trên CSV không 
 
 ![Doanh thu theo ngành hàng](../results/charts/01_revenue_by_category.png)
 
+*Hình 4.1. Doanh thu baseline theo 6 ngành hàng (50.000 đơn).*
+
 ![Phân bố đơn hàng theo khu vực](../results/charts/02_orders_by_region.png)
+
+*Hình 4.2. Phân bố số lượng đơn hàng theo 5 khu vực.*
 
 ![Xu hướng doanh thu theo tháng](../results/charts/03_monthly_revenue_trend.png)
 
+*Hình 4.3. Xu hướng doanh thu theo 12 tháng năm 2025.*
+
 ![Hiệu năng và dung lượng quét của 5 truy vấn Athena](../results/charts/04_athena_baseline_metrics.png)
+
+*Hình 4.4. Thời gian xử lý engine và dung lượng quét của 5 truy vấn baseline CSV.*
 
 ---
 
