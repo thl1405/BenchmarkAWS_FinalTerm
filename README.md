@@ -30,7 +30,7 @@
 
 | Nội dung | Tài liệu hoặc dữ liệu |
 | --- | --- |
-| Hồ sơ Tuần 1 | [Trang Tuần 1](tuan_1/README.md) · [Báo cáo kỹ thuật Markdown](tuan_1/docs/FINAL_REPORT.md) |
+| Hồ sơ Tuần 1 | [Trang Tuần 1](tuan_1/README.md) · [Markdown](tuan_1/docs/FINAL_REPORT.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx) |
 | CSV và biểu đồ Tuần 1 | [6 tệp CSV kết quả và metrics Athena](tuan_1/results/athena_baseline/) · [4 biểu đồ PNG](tuan_1/results/charts/) |
 | Minh chứng AWS Console & CLI | [6 ảnh chụp Console (`Account 2464-0900-2077`, `us-east-1`)](tuan_1/evidence/) · [Snapshot hạ tầng JSON](tuan_1/evidence/aws_foundation_snapshot.json) · [Log thực thi Athena JSON](tuan_1/evidence/athena_baseline_executions.json) · [CLI Log](tuan_1/evidence/cli_verification_log.txt) |
 | Phân công và thời gian | [Nhật ký công việc Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [CSV giờ công Tuần 1](tuan_1/worklog.csv) |
@@ -152,7 +152,7 @@ python .\tuan_1\scripts\05_run_week1_baseline.py
 
 ## Tài liệu chi tiết
 
-- [Hồ sơ và kết quả Tuần 1](tuan_1/README.md)
+- [Hồ sơ và kết quả Tuần 1](tuan_1/README.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx)
 - [Báo cáo kỹ thuật Tuần 1](tuan_1/docs/FINAL_REPORT.md)
 - [Nhật ký công việc Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [CSV](tuan_1/worklog.csv)
 - [Kiến trúc hệ thống](docs/architecture.md) · [Sơ đồ kiến trúc PNG](docs/architecture.png)

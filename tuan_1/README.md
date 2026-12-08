@@ -71,6 +71,10 @@ Tuần 1 đã hoàn tất dựng hạ tầng AWS thật (S3, Glue Data Catalog, 
 
 **Tuần 2 (11/12 – 18/12)** sẽ nạp tập dữ liệu benchmark mở rộng (≤ 10 GB) lên S3 Raw Bucket, chạy AWS Glue Crawler tạo lược đồ gốc và triển khai AWS Glue ETL Jobs (worker `G.1X`, `Max Concurrency = 1`) chuyển đổi sang đủ **5 định dạng × 3 kiểu nén** (kèm kịch bản có/không partitioning).
 
+## Các bản lưu bổ sung
+
+[Báo cáo chi tiết trên GitHub](docs/FINAL_REPORT.md) · [PDF](docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel số liệu và biểu đồ](docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx)
+
 ## Liên kết minh chứng để sao chép
 
 - **Báo cáo đầy đủ và hồ sơ Tuần 1:** [https://github.com/thl1405/BenchmarkAWS_FinalTerm/blob/main/tuan_1/docs/FINAL_REPORT.md](https://github.com/thl1405/BenchmarkAWS_FinalTerm/blob/main/tuan_1/docs/FINAL_REPORT.md)
