@@ -4,7 +4,7 @@
 
 Đề tài thuộc nhóm **Data & Analytics** (`Benchmarking Data Formats: CSV, JSON, Parquet, ORC, Avro, and Compression`), triển khai thực tế trên **AWS Academy Learner Lab** tại vùng `us-east-1` (`Account ID: 246409002077`) sử dụng IAM `LabRole`. Hồ sơ được tổ chức theo 4 tuần từ thiết kế kiến trúc, dựng hạ tầng nền tảng, đo baseline CSV, chuyển đổi dữ liệu bằng Glue ETL, đến thực thi bộ ≥ 8 truy vấn benchmark và tổng hợp khuyến nghị.
 
-**Cập nhật ngày 06/12/2026 (Tuần 1): đã khởi tạo thực tế hạ tầng nền tảng trên AWS (`us-east-1`), nạp tập dữ liệu baseline `50.000` bản ghi (`3.832.196 byte`), tạo bảng Glue `raw_orders_baseline` (12 cột), chạy thành công 5/5 truy vấn Athena trên Workgroup `benchmark-wg` (`1 GiB` scan limit) và lưu đầy đủ 6 ảnh chụp AWS Console.** [Hồ sơ Tuần 1](tuan_1/README.md) · [Báo cáo kỹ thuật Tuần 1](tuan_1/docs/FINAL_REPORT.md).
+**Cập nhật ngày 14/12/2026 (Tuần 2): hoàn tất nạp tập dữ liệu 2.000.000 dòng (`156.646.758 byte` CSV), chạy Glue Crawler (`benchmark-raw-v2-crawler`), thực thi Glue ETL Job (`benchmark-convert-formats-job`, `SUCCEEDED` trong `212s`) tạo đủ 15 biến thể 5 định dạng × 3 kiểu nén cùng 3 biến thể phân vùng, và kiểm chứng 18/18 bảng `SUCCEEDED` trên Athena.** [Hồ sơ Tuần 2](tuan_2/README.md) · [Hồ sơ Tuần 1](tuan_1/README.md).
 
 | Thông tin | Chi tiết |
 | --- | --- |
@@ -22,7 +22,7 @@
 | Nội dung | Kết quả và phạm vi đã kiểm chứng | Hồ sơ đối chiếu |
 | --- | --- | --- |
 | **Tuần 1:** Hạ tầng nền tảng & Baseline CSV | Tạo 3 S3 buckets (BPA 4 cờ, `AES256`, 4 Tags), Glue DB `benchmark_formats_db`, Athena Workgroup `benchmark-wg` (`BytesScannedCutoffPerQuery = 1.073.741.824 byte`); chạy **5/5 truy vấn Athena `SUCCEEDED`** trên `50.000` bản ghi (`3.832.196 byte`/query); lưu 6 ảnh Console, 6 CSV và 4 biểu đồ PNG | [Hồ sơ Tuần 1](tuan_1/README.md) · [Metrics CSV](tuan_1/results/athena_baseline/query_metrics.csv) · [Minh chứng](tuan_1/evidence/) |
-| **Tuần 2:** Glue ETL & chuyển đổi dữ liệu | Dự kiến 11/12 – 18/12: Nạp tập dữ liệu benchmark mở rộng lên S3 Raw, chạy Glue Crawler và Glue ETL Jobs (`G.1X`, `Max Concurrency = 1`) chuyển đổi sang 5 định dạng × 3 kiểu nén (có/không partition) | Đang cập nhật |
+| **Tuần 2:** Glue ETL & chuyển đổi dữ liệu | Nạp `2.000.000` dòng (`149,39 MiB` CSV), chạy Glue Crawler và Glue ETL (`G.1X`, 2 workers, `212s` `SUCCEEDED`) sinh 15 tổ hợp 5×3 + 3 bảng phân vùng; **18/18 bảng `SUCCEEDED`** trên Athena; Parquet giảm **79–84%** dung lượng S3 | [Hồ sơ Tuần 2](tuan_2/README.md) · [Dung lượng S3](tuan_2/results/s3_storage_benchmark.csv) · [Kiểm chứng Athena](tuan_2/results/athena_week2_validation.csv) |
 | **Tuần 3:** Tích hợp, giám sát & IaC | Dự kiến 18/12 – 25/12: Tích hợp luồng end-to-end, thiết lập giám sát CloudWatch, rà soát bảo mật và tự động hóa triển khai (IaC) | Đang cập nhật |
 | **Tuần 4:** Benchmark tổng thể & báo cáo | Dự kiến 25/12 – 01/01: Thực thi ≥ 8 truy vấn trên Athena đo Execution Time & Data Scanned, tối ưu chi phí, dọn dẹp tài nguyên, hoàn thiện báo cáo tổng kết & video demo | Đang cập nhật |
 
@@ -31,9 +31,11 @@
 | Nội dung | Tài liệu hoặc dữ liệu |
 | --- | --- |
 | Hồ sơ Tuần 1 | [Trang Tuần 1](tuan_1/README.md) · [Markdown](tuan_1/docs/FINAL_REPORT.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx) |
+| Hồ sơ Tuần 2 | [Trang Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py) |
+| CSV và biểu đồ Tuần 2 | [Dung lượng S3 (18 biến thể)](tuan_2/results/s3_storage_benchmark.csv) · [Kiểm chứng Athena](tuan_2/results/athena_week2_validation.csv) · [3 biểu đồ PNG](tuan_2/results/charts/) |
 | CSV và biểu đồ Tuần 1 | [6 tệp CSV kết quả và metrics Athena](tuan_1/results/athena_baseline/) · [4 biểu đồ PNG](tuan_1/results/charts/) |
-| Minh chứng AWS Console & CLI | [6 ảnh chụp Console (`Account 2464-0900-2077`, `us-east-1`)](tuan_1/evidence/) · [Snapshot hạ tầng JSON](tuan_1/evidence/aws_foundation_snapshot.json) · [Log thực thi Athena JSON](tuan_1/evidence/athena_baseline_executions.json) · [CLI Log](tuan_1/evidence/cli_verification_log.txt) |
-| Phân công và thời gian | [Nhật ký công việc Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [CSV giờ công Tuần 1](tuan_1/worklog.csv) |
+| Minh chứng AWS Console & CLI | [Tuần 1 (6 ảnh Console + CLI)](tuan_1/evidence/) · [Tuần 2 (Glue & S3 snapshots)](tuan_2/evidence/) |
+| Phân công và thời gian | [Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [Tuần 2 (10,0 giờ)](tuan_2/docs/WORKLOG.md) |
 | Kiến trúc và mã nguồn | [Sơ đồ và giải thích kiến trúc](docs/architecture.md) · [Sơ đồ PNG](docs/architecture.png) · [Scripts PowerShell/Python](tuan_1/scripts/) · [DDL & SQL Athena](tuan_1/athena/) |
 
 [Mục tiêu và phạm vi](#mục-tiêu-và-phạm-vi) · [Luồng xử lý](#luồng-xử-lý-dữ-liệu) · [Mô hình dữ liệu](#mô-hình-dữ-liệu-và-phương-pháp) · [Kết quả Tuần 1](#kết-quả-tuần-1) · [Cài đặt và kiểm tra](#cài-đặt-và-kiểm-tra) · [Kế hoạch tiếp theo](#kế-hoạch-tiếp-theo)
@@ -146,12 +148,12 @@ python .\tuan_1\scripts\05_run_week1_baseline.py
 
 ## Kế hoạch tiếp theo
 
-- **Tuần 2 (11/12 – 18/12/2026):** Mở rộng tập dữ liệu nguồn lên quy mô benchmark phù hợp (≤ 10 GB), cấu hình AWS Glue Crawler và triển khai AWS Glue ETL Jobs (`G.1X`, `2 workers`, `Max Concurrency = 1`, `LabRole`) chuyển đổi sang đủ **5 định dạng × 3 kiểu nén** (kèm kịch bản phân vùng theo `order_year`, `order_month`).
-- **Tuần 3 (18/12 – 25/12/2026):** Tích hợp quy trình tự động, thiết lập giám sát CloudWatch, rà soát bảo mật và tự động hóa hạ tầng (IaC).
+- **Tuần 3 (18/12 – 25/12/2026):** Tích hợp quy trình tự động, thiết lập giám sát **CloudWatch** (Glue Job & Athena Workgroup), rà soát bảo mật/IAM và đóng gói hạ tầng bằng **CloudFormation IaC**.
 - **Tuần 4 (25/12 – 01/01/2027):** Chạy bộ ≥ 8 truy vấn chuẩn trên toàn bộ biến thể định dạng/nén/partition, thống kê chi phí, dọn dẹp tài nguyên và quay video demo.
 
 ## Tài liệu chi tiết
 
+- [Hồ sơ và kết quả Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py)
 - [Hồ sơ và kết quả Tuần 1](tuan_1/README.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx)
 - [Báo cáo kỹ thuật Tuần 1](tuan_1/docs/FINAL_REPORT.md)
 - [Nhật ký công việc Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [CSV](tuan_1/worklog.csv)
