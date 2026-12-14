@@ -69,5 +69,5 @@ Tuần 2 đã triển khai và kiểm chứng thành công trọn vẹn pipeline
 - **Mã nguồn Glue PySpark ETL:** [tuan_2/glue/convert_formats_job.py](glue/convert_formats_job.py)
 - **Scripts tạo dữ liệu, chạy Glue và kiểm chứng Athena:** [tuan_2/scripts/](scripts/)
 - **Bảng CSV dung lượng S3 và kết quả kiểm chứng Athena:** [tuan_2/results/](results/)
-- **Snapshot Glue Crawler & Job Run (`SUCCEEDED`):** [tuan_2/evidence/glue_week2_snapshot.json](evidence/glue_week2_snapshot.json)
+- **3 ảnh chụp AWS Console & snapshot Glue/S3 (`Account 2464-0900-2077`):** [tuan_2/evidence/](evidence/)
 - **Nhật ký công việc Tuần 2 (10,0 giờ):** [tuan_2/docs/WORKLOG.md](docs/WORKLOG.md) · [tuan_2/worklog.csv](worklog.csv)
