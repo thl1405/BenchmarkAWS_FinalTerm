@@ -38,7 +38,7 @@
 | Phân công và thời gian | [Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [Tuần 2 (10,0 giờ)](tuan_2/docs/WORKLOG.md) |
 | Kiến trúc và mã nguồn | [Sơ đồ và giải thích kiến trúc](docs/architecture.md) · [Sơ đồ PNG](docs/architecture.png) · [Scripts PowerShell/Python](tuan_1/scripts/) · [DDL & SQL Athena](tuan_1/athena/) |
 
-[Mục tiêu và phạm vi](#mục-tiêu-và-phạm-vi) · [Luồng xử lý](#luồng-xử-lý-dữ-liệu) · [Mô hình dữ liệu](#mô-hình-dữ-liệu-và-phương-pháp) · [Kết quả Tuần 1](#kết-quả-tuần-1) · [Cài đặt và kiểm tra](#cài-đặt-và-kiểm-tra) · [Kế hoạch tiếp theo](#kế-hoạch-tiếp-theo)
+[Mục tiêu và phạm vi](#mục-tiêu-và-phạm-vi) · [Luồng xử lý](#luồng-xử-lý-dữ-liệu) · [Mô hình dữ liệu](#mô-hình-dữ-liệu-và-phương-pháp) · [Kết quả Tuần 1](#kết-quả-tuần-1) · [Kết quả Tuần 2](#kết-quả-tuần-2) · [Cài đặt và kiểm tra](#cài-đặt-và-kiểm-tra) · [Kế hoạch tiếp theo](#kế-hoạch-tiếp-theo)
 
 ## Mục tiêu và phạm vi
 
@@ -127,6 +127,24 @@ Trong Tuần 1 (`06/12/2026`), hệ thống đã khởi tạo hoàn chỉnh hạ
 *Hình 2. Thời gian thực thi engine và dung lượng quét của 5 truy vấn baseline trên định dạng CSV không nén.*
 
 Cả 5 truy vấn trên định dạng CSV không nén đều phải quét đúng **3.832.196 byte** (100% tệp gốc). Chi tiết 6 tệp CSV kết quả và 4 biểu đồ xem tại [Hồ sơ Tuần 1](tuan_1/README.md).
+
+## Kết quả Tuần 2
+
+Trong Tuần 2 (`14/12/2026`), hệ thống đã mở rộng tập dữ liệu lên **2.000.000 đơn hàng** (`156.646.758 byte` ≈ 149,39 MiB CSV), chạy Glue Crawler (`benchmark-raw-v2-crawler`) và thực thi Glue ETL Job (`benchmark-convert-formats-job`, `G.1X`, 2 workers, `212 giây` `SUCCEEDED`) sinh ra **15 tổ hợp 5 định dạng × 3 kiểu nén** và **3 biến thể có phân vùng** (`order_year`, `order_month`). Toàn bộ **18/18 bảng** trên Athena (`benchmark-wg`) đều đạt `SUCCEEDED` với đủ `2.000.000` bản ghi.
+
+| Định dạng | Không nén (`none`) | Nén nhanh (`snappy`/`gzip`) | Nén chặt (`gzip`/`bzip2`/`zlib`/`deflate`) | Athena `COUNT(*)` (`none` / `snappy`) |
+| --- | ---: | ---: | ---: | --- |
+| **CSV** | 147,48 MiB | 37,48 MiB (`gzip`) | 22,18 MiB (`bzip2`) | 154.649.648 byte (`none`) / 39.295.901 byte (`gzip`) |
+| **JSON** | 473,64 MiB | 47,47 MiB (`gzip`) | 23,56 MiB (`bzip2`) | 496.656.625 byte (`none`) / 49.779.341 byte (`gzip`) |
+| **Parquet** | 44,04 MiB | 31,36 MiB (`snappy`) | 24,22 MiB (`gzip`) | **0 byte** (đọc từ metadata footer) |
+| **ORC** | 65,39 MiB | 38,99 MiB (`snappy`) | 28,64 MiB (`zlib`) | 67.072 byte (`none`) / 66.745 byte (`snappy`) |
+| **Avro** | 165,33 MiB | 65,74 MiB (`snappy`) | 43,33 MiB (`deflate`) | 173.664.631 byte (`none`) / 68.979.858 byte (`snappy`) |
+
+![Dung lượng lưu trữ S3 theo định dạng và kiểu nén Tuần 2](tuan_2/results/charts/01_s3_storage_size_by_format.png)
+
+*Hình 3. Dung lượng lưu trữ trên Amazon S3 của 15 biến thể không phân vùng (2.000.000 bản ghi).*
+
+Chi tiết bảng đo 18 biến thể và 3 biểu đồ xem tại [Hồ sơ Tuần 2](tuan_2/README.md).
 
 ## Cài đặt và kiểm tra
 
