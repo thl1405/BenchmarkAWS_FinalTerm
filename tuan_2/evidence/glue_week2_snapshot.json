@@ -1,0 +1,132 @@
+﻿{
+    "captured_at_local":  "2026-12-14 17:02:21 +07:00",
+    "region":  "us-east-1",
+    "student_name":  "Tran Huu Loc",
+    "student_id":  "24110275",
+    "caller_identity":  {
+                            "UserId":  "AROATSXY67RO2UX4CFJ2C:user5668065=24110275@student.hcmute.edu.vn",
+                            "Account":  "246409002077",
+                            "Arn":  "arn:aws:sts::246409002077:assumed-role/voclabs/user5668065=24110275@student.hcmute.edu.vn"
+                        },
+    "glue_crawler":  {
+                         "Name":  "benchmark-raw-v2-crawler",
+                         "Role":  "LabRole",
+                         "Targets":  {
+                                         "S3Targets":  [
+                                                           {
+                                                               "Path":  "s3://benchmark-raw-24110275/dataset_v2/csv/",
+                                                               "Exclusions":  [
+
+                                                                              ]
+                                                           }
+                                                       ],
+                                         "JdbcTargets":  [
+
+                                                         ],
+                                         "MongoDBTargets":  [
+
+                                                            ],
+                                         "DynamoDBTargets":  [
+
+                                                             ],
+                                         "CatalogTargets":  [
+
+                                                            ],
+                                         "DeltaTargets":  [
+
+                                                          ],
+                                         "IcebergTargets":  [
+
+                                                            ],
+                                         "HudiTargets":  [
+
+                                                         ]
+                                     },
+                         "DatabaseName":  "benchmark_formats_db",
+                         "Classifiers":  [
+
+                                         ],
+                         "RecrawlPolicy":  {
+                                               "RecrawlBehavior":  "CRAWL_EVERYTHING"
+                                           },
+                         "SchemaChangePolicy":  {
+                                                    "UpdateBehavior":  "UPDATE_IN_DATABASE",
+                                                    "DeleteBehavior":  "DEPRECATE_IN_DATABASE"
+                                                },
+                         "LineageConfiguration":  {
+                                                      "CrawlerLineageSettings":  "DISABLE"
+                                                  },
+                         "State":  "READY",
+                         "TablePrefix":  "crawled_",
+                         "CrawlElapsedTime":  0,
+                         "CreationTime":  "2026-12-14T16:57:01+07:00",
+                         "LastUpdated":  "2026-12-14T16:57:01+07:00",
+                         "LastCrawl":  {
+                                           "Status":  "SUCCEEDED",
+                                           "LogGroup":  "/aws-glue/crawlers",
+                                           "LogStream":  "benchmark-raw-v2-crawler",
+                                           "MessagePrefix":  "6d37baf6-0b07-47b9-ad12-0f3606399384",
+                                           "StartTime":  "2026-12-14T16:57:02+07:00"
+                                       },
+                         "Version":  1,
+                         "LakeFormationConfiguration":  {
+                                                            "UseLakeFormationCredentials":  false,
+                                                            "AccountId":  ""
+                                                        }
+                     },
+    "glue_job":  {
+                     "Name":  "benchmark-convert-formats-job",
+                     "JobMode":  "SCRIPT",
+                     "JobRunQueuingEnabled":  false,
+                     "Role":  "arn:aws:iam::246409002077:role/LabRole",
+                     "CreatedOn":  "2026-12-14T16:57:54.591000+07:00",
+                     "LastModifiedOn":  "2026-12-14T16:57:54.591000+07:00",
+                     "ExecutionProperty":  {
+                                               "MaxConcurrentRuns":  1
+                                           },
+                     "Command":  {
+                                     "Name":  "glueetl",
+                                     "ScriptLocation":  "s3://benchmark-raw-24110275/glue_scripts/convert_formats_job.py",
+                                     "PythonVersion":  "3"
+                                 },
+                     "DefaultArguments":  {
+                                              "--enable-metrics":  "true",
+                                              "--RAW_S3_PATH":  "s3://benchmark-raw-24110275/dataset_v2/csv/",
+                                              "--job-language":  "python",
+                                              "--PROCESSED_BUCKET":  "benchmark-processed-24110275",
+                                              "--enable-continuous-cloudwatch-log":  "true"
+                                          },
+                     "MaxRetries":  0,
+                     "AllocatedCapacity":  2,
+                     "Timeout":  2880,
+                     "MaxCapacity":  2.0,
+                     "WorkerType":  "G.1X",
+                     "NumberOfWorkers":  2,
+                     "GlueVersion":  "4.0"
+                 },
+    "glue_job_runs":  [
+                          {
+                              "Id":  "jr_0cb12dc9df57d14a7890e91d2ec3fe8839a47a2c64e3ce3adc1190b37b3d1d17",
+                              "Attempt":  0,
+                              "JobName":  "benchmark-convert-formats-job",
+                              "JobMode":  "SCRIPT",
+                              "JobRunQueuingEnabled":  false,
+                              "StartedOn":  "2026-12-14T16:57:56.606000+07:00",
+                              "LastModifiedOn":  "2026-12-14T17:01:43.363000+07:00",
+                              "CompletedOn":  "2026-12-14T17:01:43.363000+07:00",
+                              "JobRunState":  "SUCCEEDED",
+                              "PredecessorRuns":  [
+
+                                                  ],
+                              "AllocatedCapacity":  2,
+                              "ExecutionTime":  212,
+                              "Timeout":  2880,
+                              "MaxCapacity":  2.0,
+                              "WorkerType":  "G.1X",
+                              "NumberOfWorkers":  2,
+                              "LogGroupName":  "/aws-glue/jobs",
+                              "GlueVersion":  "4.0",
+                              "DPUSeconds":  424.0
+                          }
+                      ]
+}
