@@ -20,6 +20,17 @@ Tuần 2 triển khai các thành phần lõi trên **AWS Learner Lab** (`Accoun
 
 Tổng **10,0 giờ** đã được sinh viên xác nhận theo tuần (đạt mức tối thiểu ≥ 8 giờ/tuần). [Nhật ký và đầu việc](docs/WORKLOG.md) · [CSV](worklog.csv).
 
+## Đầu vào và đối chiếu với Tuần 1
+
+Cả hai tuần dùng chung lược đồ giao dịch 12 cột (`order_id`, `order_date`, `order_year`, `order_month`, `region`, `category`, `payment_method`, `quantity`, `unit_price`, `discount_rate`, `total_amount`, `customer_tier`), nhưng mở rộng quy mô dữ liệu và phạm vi định dạng:
+
+| Tiêu chí | Tuần 1 (Baseline CSV) | Tuần 2 (Đa định dạng & Nén) |
+| --- | --- | --- |
+| Quy mô tập dữ liệu | `50.000` bản ghi (`3.832.196 byte` ≈ 3,65 MiB) | `2.000.000` bản ghi (`156.646.758 byte` ≈ 149,39 MiB, gấp **40 lần**) |
+| Khoảng thời gian dữ liệu | 12 tháng năm 2025 | 24 tháng năm 2024–2025 (24 phân vùng `order_year`/`order_month`) |
+| Số biến thể & bảng Athena | 1 bảng CSV không nén (`raw_orders_baseline`) | 18 bảng (`15` tổ hợp 5 định dạng × 3 nén + `3` biến thể phân vùng) |
+| Hành vi quét `COUNT(*)` trên Athena | Quét 100% file CSV (`3.832.196 byte`) | CSV/JSON/Avro quét toàn bộ file; **Parquet quét `0 byte`** nhờ metadata footer |
+
 ## Kết quả đo dung lượng S3 và kiểm thử 18 biến thể
 
 Tập dữ liệu gốc CSV không nén có kích thước **156.646.758 byte** (`149,39 MiB`). Sau khi chuyển đổi bằng AWS Glue ETL (`convert_formats_job.py`), dung lượng lưu trữ S3 của 15 tổ hợp không phân vùng và 3 biến thể phân vùng được thống kê tại [s3_storage_benchmark.csv](results/s3_storage_benchmark.csv) và kiểm chứng đọc trên Athena tại [athena_week2_validation.csv](results/athena_week2_validation.csv).
