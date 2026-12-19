@@ -1,0 +1,184 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "CloudFormation IaC Template for AWS Data Formats Benchmark (S3, Glue Catalog, Athena Workgroup, CloudWatch Dashboard) - Tran Huu Loc (24110275)",
+  "Parameters": {
+    "ProjectTag": {
+      "Type": "String",
+      "Default": "BenchmarkDataFormats"
+    },
+    "OwnerTag": {
+      "Type": "String",
+      "Default": "24110275"
+    },
+    "StackSuffix": {
+      "Type": "String",
+      "Default": "iac-w3",
+      "Description": "Unique suffix for isolated IaC verification deployment"
+    },
+    "AthenaScanLimitBytes": {
+      "Type": "Number",
+      "Default": 1073741824,
+      "Description": "Per-query scan limit in bytes (default 1 GiB)"
+    }
+  },
+  "Resources": {
+    "RawDataBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "benchmark-raw-${OwnerTag}-${StackSuffix}"
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "Tags": [
+          { "Key": "Project", "Value": { "Ref": "ProjectTag" } },
+          { "Key": "Owner", "Value": { "Ref": "OwnerTag" } },
+          { "Key": "Environment", "Value": "LearnerLab" },
+          { "Key": "Week", "Value": "Week3-IaC" }
+        ]
+      }
+    },
+    "ProcessedDataBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "benchmark-processed-${OwnerTag}-${StackSuffix}"
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "Tags": [
+          { "Key": "Project", "Value": { "Ref": "ProjectTag" } },
+          { "Key": "Owner", "Value": { "Ref": "OwnerTag" } },
+          { "Key": "Environment", "Value": "LearnerLab" },
+          { "Key": "Week", "Value": "Week3-IaC" }
+        ]
+      }
+    },
+    "AthenaResultsBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "benchmark-results-${OwnerTag}-${StackSuffix}"
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "Tags": [
+          { "Key": "Project", "Value": { "Ref": "ProjectTag" } },
+          { "Key": "Owner", "Value": { "Ref": "OwnerTag" } },
+          { "Key": "Environment", "Value": "LearnerLab" },
+          { "Key": "Week", "Value": "Week3-IaC" }
+        ]
+      }
+    },
+    "GlueBenchmarkDatabase": {
+      "Type": "AWS::Glue::Database",
+      "Properties": {
+        "CatalogId": { "Ref": "AWS::AccountId" },
+        "DatabaseInput": {
+          "Name": {
+            "Fn::Sub": "benchmark_formats_db_${StackSuffix}"
+          },
+          "Description": "Glue Data Catalog database provisioned via CloudFormation IaC"
+        }
+      }
+    },
+    "AthenaBenchmarkWorkgroup": {
+      "Type": "AWS::Athena::WorkGroup",
+      "DependsOn": "AthenaResultsBucket",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "benchmark-wg-${StackSuffix}"
+        },
+        "Description": "Athena Workgroup with enforced 1 GiB scan cutoff and CloudWatch metrics",
+        "State": "ENABLED",
+        "WorkGroupConfiguration": {
+          "BytesScannedCutoffPerQuery": { "Ref": "AthenaScanLimitBytes" },
+          "EnforceWorkGroupConfiguration": true,
+          "PublishCloudWatchMetricsEnabled": true,
+          "ResultConfiguration": {
+            "OutputLocation": {
+              "Fn::Sub": "s3://${AthenaResultsBucket}/queries/"
+            }
+          }
+        },
+        "Tags": [
+          { "Key": "Project", "Value": { "Ref": "ProjectTag" } },
+          { "Key": "Owner", "Value": { "Ref": "OwnerTag" } },
+          { "Key": "Environment", "Value": "LearnerLab" },
+          { "Key": "Week", "Value": "Week3-IaC" }
+        ]
+      }
+    },
+    "BenchmarkMonitoringDashboard": {
+      "Type": "AWS::CloudWatch::Dashboard",
+      "DependsOn": "AthenaBenchmarkWorkgroup",
+      "Properties": {
+        "DashboardName": {
+          "Fn::Sub": "BenchmarkDataFormats-${OwnerTag}-${StackSuffix}"
+        },
+        "DashboardBody": {
+          "Fn::Sub": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Athena\",\"EngineExecutionTime\",\"WorkGroup\",\"benchmark-wg-${StackSuffix}\"]],\"period\":300,\"stat\":\"Average\",\"region\":\"${AWS::Region}\",\"title\":\"Athena Engine Execution Time (ms)\"}},{\"type\":\"metric\",\"x\":12,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Athena\",\"ProcessedBytes\",\"WorkGroup\",\"benchmark-wg-${StackSuffix}\"]],\"period\":300,\"stat\":\"Sum\",\"region\":\"${AWS::Region}\",\"title\":\"Athena Processed Bytes\"}}]}"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "RawBucketName": {
+      "Value": { "Ref": "RawDataBucket" }
+    },
+    "ProcessedBucketName": {
+      "Value": { "Ref": "ProcessedDataBucket" }
+    },
+    "ResultsBucketName": {
+      "Value": { "Ref": "AthenaResultsBucket" }
+    },
+    "GlueDatabaseName": {
+      "Value": { "Ref": "GlueBenchmarkDatabase" }
+    },
+    "AthenaWorkgroupName": {
+      "Value": { "Ref": "AthenaBenchmarkWorkgroup" }
+    },
+    "DashboardName": {
+      "Value": { "Ref": "BenchmarkMonitoringDashboard" }
+    }
+  }
+}
