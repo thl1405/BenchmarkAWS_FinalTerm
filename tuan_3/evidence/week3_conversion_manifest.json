@@ -1,0 +1,171 @@
+{
+  "job_name": "benchmark-convert-formats-5m-job",
+  "raw_path": "s3://benchmark-raw-24110275/dataset_v3/csv/",
+  "out_prefix": "v3",
+  "total_rows": 5000000,
+  "variants_count": 18,
+  "variants": [
+    {
+      "variant": "csv_none",
+      "format": "csv",
+      "compression": "none",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/csv/none/",
+      "write_seconds": 8.85,
+      "row_count": 5000000
+    },
+    {
+      "variant": "csv_gzip",
+      "format": "csv",
+      "compression": "gzip",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/csv/gzip/",
+      "write_seconds": 13.39,
+      "row_count": 5000000
+    },
+    {
+      "variant": "csv_bzip2",
+      "format": "csv",
+      "compression": "bzip2",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/csv/bzip2/",
+      "write_seconds": 20.43,
+      "row_count": 5000000
+    },
+    {
+      "variant": "json_none",
+      "format": "json",
+      "compression": "none",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/json/none/",
+      "write_seconds": 10.95,
+      "row_count": 5000000
+    },
+    {
+      "variant": "json_gzip",
+      "format": "json",
+      "compression": "gzip",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/json/gzip/",
+      "write_seconds": 13.78,
+      "row_count": 5000000
+    },
+    {
+      "variant": "json_bzip2",
+      "format": "json",
+      "compression": "bzip2",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/json/bzip2/",
+      "write_seconds": 86.96,
+      "row_count": 5000000
+    },
+    {
+      "variant": "parquet_none",
+      "format": "parquet",
+      "compression": "none",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/parquet/none/",
+      "write_seconds": 7.97,
+      "row_count": 5000000
+    },
+    {
+      "variant": "parquet_snappy",
+      "format": "parquet",
+      "compression": "snappy",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/parquet/snappy/",
+      "write_seconds": 5.96,
+      "row_count": 5000000
+    },
+    {
+      "variant": "parquet_gzip",
+      "format": "parquet",
+      "compression": "gzip",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/parquet/gzip/",
+      "write_seconds": 8.49,
+      "row_count": 5000000
+    },
+    {
+      "variant": "orc_none",
+      "format": "orc",
+      "compression": "none",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/orc/none/",
+      "write_seconds": 8.71,
+      "row_count": 5000000
+    },
+    {
+      "variant": "orc_snappy",
+      "format": "orc",
+      "compression": "snappy",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/orc/snappy/",
+      "write_seconds": 7.45,
+      "row_count": 5000000
+    },
+    {
+      "variant": "orc_zlib",
+      "format": "orc",
+      "compression": "zlib",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/orc/zlib/",
+      "write_seconds": 8.93,
+      "row_count": 5000000
+    },
+    {
+      "variant": "avro_none",
+      "format": "avro",
+      "compression": "none",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/avro/none/",
+      "write_seconds": 8.08,
+      "row_count": 5000000
+    },
+    {
+      "variant": "avro_snappy",
+      "format": "avro",
+      "compression": "snappy",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/avro/snappy/",
+      "write_seconds": 6.79,
+      "row_count": 5000000
+    },
+    {
+      "variant": "avro_deflate",
+      "format": "avro",
+      "compression": "deflate",
+      "partitioned": false,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/avro/deflate/",
+      "write_seconds": 12.54,
+      "row_count": 5000000
+    },
+    {
+      "variant": "part_parquet_snappy",
+      "format": "parquet",
+      "compression": "snappy",
+      "partitioned": true,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/partitioned/parquet_snappy/",
+      "write_seconds": 22.28,
+      "row_count": 5000000
+    },
+    {
+      "variant": "part_orc_snappy",
+      "format": "orc",
+      "compression": "snappy",
+      "partitioned": true,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/partitioned/orc_snappy/",
+      "write_seconds": 22.09,
+      "row_count": 5000000
+    },
+    {
+      "variant": "part_csv_gzip",
+      "format": "csv",
+      "compression": "gzip",
+      "partitioned": true,
+      "s3_uri": "s3://benchmark-processed-24110275/v3/partitioned/csv_gzip/",
+      "write_seconds": 38.84,
+      "row_count": 5000000
+    }
+  ]
+}

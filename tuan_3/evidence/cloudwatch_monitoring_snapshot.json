@@ -1,0 +1,84 @@
+﻿{
+    "captured_at_local":  "2026-12-19 11:41:38 +07:00",
+    "account_id":  "246409002077",
+    "region":  "us-east-1",
+    "dashboard_name":  "BenchmarkDataFormats-24110275-Live",
+    "athena_exec_time_metric":  {
+                                    "Label":  "EngineExecutionTime",
+                                    "Datapoints":  [
+
+                                                   ]
+                                },
+    "athena_bytes_metric":  {
+                                "Label":  "ProcessedBytes",
+                                "Datapoints":  [
+
+                                               ]
+                            },
+    "glue_log_groups":  [
+                            {
+                                "logGroupName":  "/aws-glue/jobs/error",
+                                "creationTime":  1797242291790,
+                                "metricFilterCount":  0,
+                                "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error:*",
+                                "storedBytes":  247205,
+                                "logGroupClass":  "STANDARD",
+                                "logGroupArn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error",
+                                "deletionProtectionEnabled":  false,
+                                "bearerTokenAuthenticationEnabled":  false
+                            },
+                            {
+                                "logGroupName":  "/aws-glue/jobs/logs-v2",
+                                "creationTime":  1797242295924,
+                                "metricFilterCount":  0,
+                                "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/logs-v2:*",
+                                "storedBytes":  160873,
+                                "logGroupClass":  "STANDARD",
+                                "logGroupArn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/logs-v2",
+                                "deletionProtectionEnabled":  false,
+                                "bearerTokenAuthenticationEnabled":  false
+                            }
+                        ],
+    "recent_glue_streams":  [
+                                {
+                                    "logStreamName":  "jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03_g-808754e70798d7663a530f802aca174a20eba418_cell3",
+                                    "creationTime":  1797654848065,
+                                    "firstEventTimestamp":  1797654847479,
+                                    "lastEventTimestamp":  1797654847532,
+                                    "lastIngestionTime":  1797654848076,
+                                    "uploadSequenceToken":  "49039859697201594288566019310639522667992101782016812166",
+                                    "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error:log-stream:jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03_g-808754e70798d7663a530f802aca174a20eba418_cell3",
+                                    "storedBytes":  0
+                                },
+                                {
+                                    "logStreamName":  "jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03",
+                                    "creationTime":  1797654810080,
+                                    "firstEventTimestamp":  1797654809448,
+                                    "lastEventTimestamp":  1797654809598,
+                                    "lastIngestionTime":  1797654810090,
+                                    "uploadSequenceToken":  "49039859697201543796511371424825175313624271891956032630",
+                                    "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error:log-stream:jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03",
+                                    "storedBytes":  0
+                                },
+                                {
+                                    "logStreamName":  "jr_0cb12dc9df57d14a7890e91d2ec3fe8839a47a2c64e3ce3adc1190b37b3d1d17",
+                                    "creationTime":  1797242291818,
+                                    "firstEventTimestamp":  1797242291243,
+                                    "lastEventTimestamp":  1797242492807,
+                                    "lastIngestionTime":  1797242493700,
+                                    "uploadSequenceToken":  "49039859696653481307802399695655779092955680246795920480",
+                                    "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error:log-stream:jr_0cb12dc9df57d14a7890e91d2ec3fe8839a47a2c64e3ce3adc1190b37b3d1d17",
+                                    "storedBytes":  0
+                                },
+                                {
+                                    "logStreamName":  "jr_0cb12dc9df57d14a7890e91d2ec3fe8839a47a2c64e3ce3adc1190b37b3d1d17_g-87c36f431dcf230358612c5c2992dd67fcccba4c_cell3",
+                                    "creationTime":  1797242320318,
+                                    "firstEventTimestamp":  1797242319779,
+                                    "lastEventTimestamp":  1797242492456,
+                                    "lastIngestionTime":  1797242493249,
+                                    "uploadSequenceToken":  "49039859696653480708320573596658720656244845562215589046",
+                                    "arn":  "arn:aws:logs:us-east-1:246409002077:log-group:/aws-glue/jobs/error:log-stream:jr_0cb12dc9df57d14a7890e91d2ec3fe8839a47a2c64e3ce3adc1190b37b3d1d17_g-87c36f431dcf230358612c5c2992dd67fcccba4c_cell3",
+                                    "storedBytes":  0
+                                }
+                            ]
+}

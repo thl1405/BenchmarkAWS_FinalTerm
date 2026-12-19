@@ -1,0 +1,119 @@
+﻿{
+    "captured_at_local":  "2026-12-19 11:41:38 +07:00",
+    "account_id":  "246409002077",
+    "region":  "us-east-1",
+    "iam_role_arn":  "arn:aws:iam::246409002077:role/LabRole",
+    "s3_audit":  [
+                     {
+                         "bucket":  "benchmark-raw-24110275",
+                         "bpa_all_4":  true,
+                         "encryption":  "AES256",
+                         "tag_count":  4,
+                         "tags":  [
+                                      {
+                                          "Key":  "Project",
+                                          "Value":  "BenchmarkDataFormats"
+                                      },
+                                      {
+                                          "Key":  "Environment",
+                                          "Value":  "LearnerLab"
+                                      },
+                                      {
+                                          "Key":  "Owner",
+                                          "Value":  "24110275"
+                                      },
+                                      {
+                                          "Key":  "Week",
+                                          "Value":  "Week1"
+                                      }
+                                  ]
+                     },
+                     {
+                         "bucket":  "benchmark-processed-24110275",
+                         "bpa_all_4":  true,
+                         "encryption":  "AES256",
+                         "tag_count":  4,
+                         "tags":  [
+                                      {
+                                          "Key":  "Project",
+                                          "Value":  "BenchmarkDataFormats"
+                                      },
+                                      {
+                                          "Key":  "Environment",
+                                          "Value":  "LearnerLab"
+                                      },
+                                      {
+                                          "Key":  "Owner",
+                                          "Value":  "24110275"
+                                      },
+                                      {
+                                          "Key":  "Week",
+                                          "Value":  "Week1"
+                                      }
+                                  ]
+                     },
+                     {
+                         "bucket":  "benchmark-athena-results-24110275",
+                         "bpa_all_4":  true,
+                         "encryption":  "AES256",
+                         "tag_count":  4,
+                         "tags":  [
+                                      {
+                                          "Key":  "Project",
+                                          "Value":  "BenchmarkDataFormats"
+                                      },
+                                      {
+                                          "Key":  "Environment",
+                                          "Value":  "LearnerLab"
+                                      },
+                                      {
+                                          "Key":  "Owner",
+                                          "Value":  "24110275"
+                                      },
+                                      {
+                                          "Key":  "Week",
+                                          "Value":  "Week1"
+                                      }
+                                  ]
+                     }
+                 ],
+    "athena_workgroup":  {
+                             "name":  "benchmark-wg",
+                             "tags":  [
+                                          {
+                                              "Key":  "Project",
+                                              "Value":  "BenchmarkDataFormats"
+                                          },
+                                          {
+                                              "Key":  "Environment",
+                                              "Value":  "LearnerLab"
+                                          },
+                                          {
+                                              "Key":  "Owner",
+                                              "Value":  "24110275"
+                                          },
+                                          {
+                                              "Key":  "Week",
+                                              "Value":  "Week1"
+                                          }
+                                      ],
+                             "enforce_config":  true,
+                             "cw_metrics":  true,
+                             "state":  "ENABLED",
+                             "scan_limit_bytes":  2147483648
+                         },
+    "glue_v3_tags":  {
+                         "crawler_tags":  {
+                                              "Project":  "BenchmarkDataFormats",
+                                              "Environment":  "LearnerLab",
+                                              "Owner":  "24110275",
+                                              "Week":  "Week3"
+                                          },
+                         "job_tags":  {
+                                          "Project":  "BenchmarkDataFormats",
+                                          "Environment":  "LearnerLab",
+                                          "Owner":  "24110275",
+                                          "Week":  "Week3"
+                                      }
+                     }
+}

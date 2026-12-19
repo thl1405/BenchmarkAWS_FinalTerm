@@ -1,0 +1,93 @@
+﻿{
+    "captured_at_local":  "2026-12-19 11:41:38 +07:00",
+    "stack_name":  "benchmark-formats-iac-w3",
+    "stack_status":  "CREATE_COMPLETE",
+    "outputs":  [
+                    {
+                        "OutputKey":  "ResultsBucketName",
+                        "OutputValue":  "benchmark-results-24110275-iac-w3"
+                    },
+                    {
+                        "OutputKey":  "DashboardName",
+                        "OutputValue":  "BenchmarkDataFormats-24110275-iac-w3"
+                    },
+                    {
+                        "OutputKey":  "RawBucketName",
+                        "OutputValue":  "benchmark-raw-24110275-iac-w3"
+                    },
+                    {
+                        "OutputKey":  "ProcessedBucketName",
+                        "OutputValue":  "benchmark-processed-24110275-iac-w3"
+                    },
+                    {
+                        "OutputKey":  "GlueDatabaseName",
+                        "OutputValue":  "benchmark_formats_db_iac-w3"
+                    },
+                    {
+                        "OutputKey":  "AthenaWorkgroupName",
+                        "OutputValue":  "benchmark-wg-iac-w3"
+                    }
+                ],
+    "resources":  [
+                      {
+                          "LogicalResourceId":  "AthenaBenchmarkWorkgroup",
+                          "PhysicalResourceId":  "benchmark-wg-iac-w3",
+                          "ResourceType":  "AWS::Athena::WorkGroup",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:36.164000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      },
+                      {
+                          "LogicalResourceId":  "AthenaResultsBucket",
+                          "PhysicalResourceId":  "benchmark-results-24110275-iac-w3",
+                          "ResourceType":  "AWS::S3::Bucket",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:34.037000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      },
+                      {
+                          "LogicalResourceId":  "BenchmarkMonitoringDashboard",
+                          "PhysicalResourceId":  "BenchmarkDataFormats-24110275-iac-w3",
+                          "ResourceType":  "AWS::CloudWatch::Dashboard",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:39.390000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      },
+                      {
+                          "LogicalResourceId":  "GlueBenchmarkDatabase",
+                          "PhysicalResourceId":  "benchmark_formats_db_iac-w3",
+                          "ResourceType":  "AWS::Glue::Database",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:22.278000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      },
+                      {
+                          "LogicalResourceId":  "ProcessedDataBucket",
+                          "PhysicalResourceId":  "benchmark-processed-24110275-iac-w3",
+                          "ResourceType":  "AWS::S3::Bucket",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:34.112000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      },
+                      {
+                          "LogicalResourceId":  "RawDataBucket",
+                          "PhysicalResourceId":  "benchmark-raw-24110275-iac-w3",
+                          "ResourceType":  "AWS::S3::Bucket",
+                          "LastUpdatedTimestamp":  "2026-12-19T04:42:33.919000+00:00",
+                          "ResourceStatus":  "CREATE_COMPLETE",
+                          "DriftInformation":  {
+                                                   "StackResourceDriftStatus":  "NOT_CHECKED"
+                                               }
+                      }
+                  ]
+}

@@ -1,0 +1,19 @@
+﻿{
+    "captured_at_local":  "2026-12-19 11:25:00 +07:00",
+    "account_id":  "246409002077",
+    "region":  "us-east-1",
+    "crawler_arn":  "arn:aws:glue:us-east-1:246409002077:crawler/benchmark-raw-v2-crawler",
+    "crawler_tags":  {
+                         "Project":  "BenchmarkDataFormats",
+                         "Environment":  "LearnerLab",
+                         "Owner":  "24110275",
+                         "Week":  "Week2"
+                     },
+    "job_arn":  "arn:aws:glue:us-east-1:246409002077:job/benchmark-convert-formats-job",
+    "job_tags":  {
+                     "Project":  "BenchmarkDataFormats",
+                     "Environment":  "LearnerLab",
+                     "Owner":  "24110275",
+                     "Week":  "Week2"
+                 }
+}

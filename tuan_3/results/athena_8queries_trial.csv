@@ -1,0 +1,57 @@
+table_name,variant_label,query_id,query_type,query_execution_id,state,engine_ms,total_ms,scanned_bytes,scanned_mib
+orders_w3_csv_none,CSV (None),Q1_Full_Count,Metadata / Full row count,35acbffa-941a-4258-9d56-f3a1b29c6cc4,SUCCEEDED,890,1079,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q2_Single_Col_Sum,Column Pruning (1 numeric col),ca9fe6b3-e67b-47ef-8cb3-9d10e17d1546,SUCCEEDED,883,1041,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q3_GroupBy_Category,Aggregation by category,63ae852e-d71d-477d-b07c-5cc5a0ba3fe5,SUCCEEDED,1060,1258,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),faf087eb-d1e0-4fd6-ab49-3bdaee401283,SUCCEEDED,892,1033,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q5_Partition_Month_Filter,Partition Pruning (2025-12),e365e237-4feb-4d0d-9126-48e28a3b6b31,SUCCEEDED,1093,1224,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",9a6677c9-06dd-4d8b-bf89-d61cfd081615,SUCCEEDED,1059,1256,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),32529702-81c6-4b8a-a2b5-9b73b9fe1491,SUCCEEDED,1027,1165,388724812,370.7169
+orders_w3_csv_none,CSV (None),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",882aaca6-c1c3-408b-bbac-690b55631336,SUCCEEDED,1242,1419,388724812,370.7169
+orders_w3_csv_gzip,CSV (GZIP),Q1_Full_Count,Metadata / Full row count,8fc57565-ee87-4bdc-b8ea-b1788a4171b7,SUCCEEDED,1416,1563,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q2_Single_Col_Sum,Column Pruning (1 numeric col),1628b764-ac08-4450-8f1c-06454d614e21,SUCCEEDED,1792,2008,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q3_GroupBy_Category,Aggregation by category,58da9e06-f5a9-4886-9328-2d8b5e20aaa5,SUCCEEDED,1886,2084,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),0d2d00c2-c2ca-4983-b873-fceafba0bdaa,SUCCEEDED,1871,2099,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q5_Partition_Month_Filter,Partition Pruning (2025-12),f58b5302-ffed-40af-b7cb-8a7aa793865f,SUCCEEDED,2118,2280,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",2591e262-4692-4ab0-83ee-71314643b367,SUCCEEDED,2098,2272,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),8cd9ff60-7b08-4825-8ba6-3350f1a0d5a0,SUCCEEDED,1833,1986,99695876,95.0774
+orders_w3_csv_gzip,CSV (GZIP),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",1f858d20-6f20-4cb8-8212-d175eb410b09,SUCCEEDED,2025,2176,99695876,95.0774
+orders_w3_json_gzip,JSON (GZIP),Q1_Full_Count,Metadata / Full row count,1e69317f-96aa-4644-ac5c-edfbb4c0118a,SUCCEEDED,1768,1912,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q2_Single_Col_Sum,Column Pruning (1 numeric col),b21d23a0-55d4-4550-8bd6-4e61f634cddf,SUCCEEDED,4638,4773,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q3_GroupBy_Category,Aggregation by category,30059a8b-3649-482f-8def-c13524a1d47f,SUCCEEDED,4951,5127,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),438e83b8-724a-48fa-8dd4-af085ca43eb0,SUCCEEDED,5418,5546,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q5_Partition_Month_Filter,Partition Pruning (2025-12),0fb947b9-b217-4e98-b18e-5374b04c97c0,SUCCEEDED,5098,5216,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",5fb8a060-c47e-4765-b8d2-cd728d59321f,SUCCEEDED,5483,5617,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),1edc8e76-cb54-4f2b-9e16-372ecc87e51b,SUCCEEDED,4569,4707,125887155,120.0553
+orders_w3_json_gzip,JSON (GZIP),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",e42dc363-f206-4adf-819f-7c67617117db,SUCCEEDED,5199,5346,125887155,120.0553
+orders_w3_avro_snappy,Avro (Snappy),Q1_Full_Count,Metadata / Full row count,88ea5015-3724-4e2e-b0a8-854e176f65b6,SUCCEEDED,1041,1226,173703890,165.6569
+orders_w3_avro_snappy,Avro (Snappy),Q2_Single_Col_Sum,Column Pruning (1 numeric col),5f4adc32-ad1f-4b36-84e3-22b464def799,SUCCEEDED,1441,1578,173702897,165.656
+orders_w3_avro_snappy,Avro (Snappy),Q3_GroupBy_Category,Aggregation by category,58b517ee-8d4d-445b-9323-ce34f3263720,SUCCEEDED,1014,1197,173705201,165.6582
+orders_w3_avro_snappy,Avro (Snappy),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),b69fc58f-e32a-4ddd-98d2-8b5899eac652,SUCCEEDED,1110,1270,173704393,165.6574
+orders_w3_avro_snappy,Avro (Snappy),Q5_Partition_Month_Filter,Partition Pruning (2025-12),30236f93-bb9d-4aff-97a9-42670015744c,SUCCEEDED,1073,1217,173700842,165.654
+orders_w3_avro_snappy,Avro (Snappy),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",e361fcff-716b-4b3e-8ab5-944bb217f742,SUCCEEDED,1346,1483,173709964,165.6627
+orders_w3_avro_snappy,Avro (Snappy),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),322a3cb9-be49-46aa-8e88-3d2b5f382f3e,SUCCEEDED,1165,1322,173701680,165.6548
+orders_w3_avro_snappy,Avro (Snappy),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",c2c76e36-34d6-4f95-be84-ef553b6b3047,SUCCEEDED,1763,2099,173704974,165.658
+orders_w3_orc_snappy,ORC (Snappy),Q1_Full_Count,Metadata / Full row count,d3e4480c-bcd2-4ad1-9a08-c21d1bc7de8f,SUCCEEDED,678,823,66770,0.0637
+orders_w3_orc_snappy,ORC (Snappy),Q2_Single_Col_Sum,Column Pruning (1 numeric col),12132932-c2ab-4bf4-9ffa-c753cf35b822,SUCCEEDED,903,1080,24747016,23.6006
+orders_w3_orc_snappy,ORC (Snappy),Q3_GroupBy_Category,Aggregation by category,761a0b44-39b1-4b06-9146-79bb0b31d907,SUCCEEDED,753,887,27562592,26.2857
+orders_w3_orc_snappy,ORC (Snappy),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),1c9e8fc8-1335-4fab-89e1-7076ee81378a,SUCCEEDED,1030,1176,26986173,25.736
+orders_w3_orc_snappy,ORC (Snappy),Q5_Partition_Month_Filter,Partition Pruning (2025-12),fa73ac84-e129-432c-9f88-0e5c0e453ddd,SUCCEEDED,847,1030,34983749,33.3631
+orders_w3_orc_snappy,ORC (Snappy),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",846d6870-db0b-474b-aca1-5334cb7c0518,SUCCEEDED,762,934,29758716,28.3801
+orders_w3_orc_snappy,ORC (Snappy),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),874bc2d6-7866-46f7-a4cd-7b7d63b2160a,SUCCEEDED,641,833,24747016,23.6006
+orders_w3_orc_snappy,ORC (Snappy),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",b74117f6-75ff-47bc-b5cc-45f3ab0cea53,SUCCEEDED,1370,1701,29474505,28.1091
+orders_w3_parquet_snappy,Parquet (Snappy),Q1_Full_Count,Metadata / Full row count,260eca16-ed7b-4720-b677-8a0211fd2e56,SUCCEEDED,572,748,0,0.0
+orders_w3_parquet_snappy,Parquet (Snappy),Q2_Single_Col_Sum,Column Pruning (1 numeric col),75e4aa16-14e9-4264-9ac3-79c69f327f9f,SUCCEEDED,914,1098,24689041,23.5453
+orders_w3_parquet_snappy,Parquet (Snappy),Q3_GroupBy_Category,Aggregation by category,a9880685-1c4c-43d9-b298-c7b66209d81c,SUCCEEDED,661,788,26584706,25.3532
+orders_w3_parquet_snappy,Parquet (Snappy),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),e0f301ea-b748-4321-a336-dbeba41fe561,SUCCEEDED,591,753,13985846,13.3379
+orders_w3_parquet_snappy,Parquet (Snappy),Q5_Partition_Month_Filter,Partition Pruning (2025-12),d978cdb5-bec2-414b-bb06-dbc62cedc933,SUCCEEDED,711,841,29758436,28.3799
+orders_w3_parquet_snappy,Parquet (Snappy),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",45e41d55-b2b5-4ccd-a992-5ed3428f8c7f,SUCCEEDED,741,907,27855667,26.5652
+orders_w3_parquet_snappy,Parquet (Snappy),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),e980d086-9c39-4eb0-97e8-ebc67b287ae3,SUCCEEDED,1328,1716,24689041,23.5453
+orders_w3_parquet_snappy,Parquet (Snappy),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",7f521780-76c8-498f-8b3d-2abe471e2afc,SUCCEEDED,697,963,27855296,26.5649
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q1_Full_Count,Metadata / Full row count,d54d1bbe-8efc-4ec5-a39c-f10106dfa38c,SUCCEEDED,977,1177,0,0.0
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q2_Single_Col_Sum,Column Pruning (1 numeric col),c1e5af7d-a715-4444-9641-70e47343b3f5,SUCCEEDED,1222,1347,24691671,23.5478
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q3_GroupBy_Category,Aggregation by category,e05e63a8-a382-4f72-ade7-17dcf96cae57,SUCCEEDED,1114,1244,26589508,25.3577
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q4_Filter_Category_Pushdown,Predicate Pushdown (category='Electronics'),b45ab336-d84c-493e-bff7-2129bfd44415,SUCCEEDED,1092,1248,17463431,16.6544
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q5_Partition_Month_Filter,Partition Pruning (2025-12),d56afb59-4684-4349-b2cb-af0054a84e40,SUCCEEDED,807,1031,1090292,1.0398
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q6_Multi_Dim_GroupBy,"Multi-column GroupBy (region, customer_tier)",1a6b4fb3-1e77-4cab-aca6-d93d25d82bee,SUCCEEDED,1047,1228,27861989,26.5713
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q7_High_Value_Range_Filter,Range Filter (total_amount > 2500),8e50ecb6-5079-4e5e-8438-1250e23c436b,SUCCEEDED,2387,2561,24691671,23.5478
+orders_w3_part_parquet_snappy,Parquet (Snappy + Part),Q8_TopN_Sorted_Aggregate,"Top-N Sort (payment_method, category)",d7edde43-7a91-4345-81f4-0461821461d0,SUCCEEDED,1185,1347,27861776,26.5711
