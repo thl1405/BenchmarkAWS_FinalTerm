@@ -49,5 +49,5 @@ Tuần 4 hoàn tất thực nghiệm cuối kỳ và giải quyết đầy đủ
 - **Checklist Dọn dẹp:** [tuan_4/docs/SESSION_CHECKLIST.md](docs/SESSION_CHECKLIST.md)
 - **Mã nguồn Glue & Benchmark Tuần 4:** [tuan_4/glue/small_vs_compacted_job.py](glue/small_vs_compacted_job.py) · [tuan_4/scripts/](scripts/)
 - **CSV & 5 biểu đồ Tuần 4:** [tuan_4/results/](results/)
-- **Evidence JSON/TXT (`402s`, `Datapoints`, `Cost Explorer`, `Cleanup`):** [tuan_4/evidence/](evidence/)
+- **Evidence JSON/TXT + 5 ảnh Console (`402s`, `Datapoints`, `Cost Explorer`, `Cleanup`, `v4/file_size`):** [tuan_4/evidence/](evidence/) · [evidence/README.md](evidence/README.md)
 - **Nhật ký theo phiên (9,50 giờ):** [tuan_4/docs/WORKLOG.md](docs/WORKLOG.md) · [tuan_4/worklog.csv](worklog.csv)
