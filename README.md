@@ -4,7 +4,7 @@
 
 Đề tài thuộc nhóm **Data & Analytics** (`Benchmarking Data Formats: CSV, JSON, Parquet, ORC, Avro, and Compression`), triển khai thực tế trên **AWS Academy Learner Lab** tại vùng `us-east-1` (`Account ID: 246409002077`) sử dụng IAM `LabRole`. Hồ sơ được tổ chức theo 4 tuần từ thiết kế kiến trúc, dựng hạ tầng nền tảng, đo baseline CSV, chuyển đổi dữ liệu bằng Glue ETL, đến thực thi bộ ≥ 8 truy vấn benchmark và tổng hợp khuyến nghị.
 
-**Cập nhật ngày 19/12/2026 (Tuần 3): mở rộng tập dữ liệu lên `5.000.000` bản ghi (`393.718.879 byte` = `375,48 MiB`, khung `300 MB – 1 GB`), chạy Glue ETL `5M` (`402s` `SUCCEEDED`), xác nhận `18/18` bảng trên Athena, tạo CloudWatch Dashboard, hoàn tất Security Audit, triển khai CloudFormation stack `benchmark-formats-iac-w3` (`CREATE_COMPLETE`) và thử nghiệm `56` lượt truy vấn benchmark (`8` câu SQL × `7` biến thể).** [Hồ sơ Tuần 3](tuan_3/README.md) · [Hồ sơ Tuần 2](tuan_2/README.md) · [Hồ sơ Tuần 1](tuan_1/README.md).
+**Cập nhật ngày 21/12/2026 (Tuần 4 — Hoàn tất Phase 1): xác thực `aws glue get-job-run` `402s`, thu thập CloudWatch `Datapoints` thật (`6` điểm `EngineExecutionTime`, `6` điểm `ProcessedBytes`), chạy benchmark chính thức `312` truy vấn Athena (`192` 8Q×3reps + `30` codec sweep + `90` small vs compacted), thống kê Cost Explorer (`0,3661 USD` đã ghi nhận) và xóa stack test `benchmark-formats-iac-w3` (`DELETE_COMPLETE`).** [Báo cáo tổng kết toàn đồ án](docs/FINAL_PROJECT_REPORT.md) · [Hồ sơ Tuần 4](tuan_4/README.md).
 
 | Thông tin | Chi tiết |
 | --- | --- |
@@ -24,7 +24,7 @@
 | **Tuần 1:** Hạ tầng nền tảng & Baseline CSV | Tạo 3 S3 buckets (BPA 4 cờ, `AES256`, 4 Tags), Glue DB `benchmark_formats_db`, Athena Workgroup `benchmark-wg` (`BytesScannedCutoffPerQuery = 1.073.741.824 byte`); chạy **5/5 truy vấn Athena `SUCCEEDED`** trên `50.000` bản ghi (`3.832.196 byte`/query); lưu 6 ảnh Console, 6 CSV và 4 biểu đồ PNG | [Hồ sơ Tuần 1](tuan_1/README.md) · [Metrics CSV](tuan_1/results/athena_baseline/query_metrics.csv) · [Minh chứng](tuan_1/evidence/) |
 | **Tuần 2:** Glue ETL & chuyển đổi dữ liệu | Nạp `2.000.000` dòng (`149,39 MiB` CSV), chạy Glue Crawler và Glue ETL (`G.1X`, 2 workers, `212s` `SUCCEEDED`) sinh 15 tổ hợp 5×3 + 3 bảng phân vùng; **18/18 bảng `SUCCEEDED`** trên Athena; Parquet giảm **79–84%** dung lượng S3 | [Hồ sơ Tuần 2](tuan_2/README.md) · [Dung lượng S3](tuan_2/results/s3_storage_benchmark.csv) · [Kiểm chứng Athena](tuan_2/results/athena_week2_validation.csv) |
 | **Tuần 3:** Mở rộng 5M, Giám sát, Bảo mật & IaC | Nạp `5.000.000` dòng (`375,48 MiB` CSV), chạy Glue ETL (`402s` `SUCCEEDED`), kiểm chứng `18/18` bảng; dựng CloudWatch Dashboard, Security Audit, CloudFormation (`CREATE_COMPLETE`) và chạy thử **56 lượt** (8 câu SQL); `Parquet + Partition` giảm **99,72%** dung lượng quét (`1,04 MiB`) | [Hồ sơ Tuần 3](tuan_3/README.md) · [Thử nghiệm 8Q](tuan_3/results/athena_8queries_trial.csv) · [CloudFormation](tuan_3/infrastructure/benchmark-stack.json) |
-| **Tuần 4:** Benchmark tổng thể & báo cáo | Dự kiến 25/12 – 01/01: Thực thi ≥ 8 truy vấn trên Athena đo Execution Time & Data Scanned, tối ưu chi phí, dọn dẹp tài nguyên, hoàn thiện báo cáo tổng kết & video demo | Đang cập nhật |
+| **Tuần 4:** Benchmark chính thức, Small vs Compacted, Chi phí & Dọn dẹp | Xác thực `402s` ETL, CloudWatch `Datapoints` thật, **312 truy vấn** chính thức (Mean/StdDev), `compacted_2` giảm **49,95%** byte quét ở `Q4`, Cost Explorer **`0,3661 USD`**, xóa stack test (`DELETE_COMPLETE`) | [Hồ sơ Tuần 4](tuan_4/README.md) · [Tổng kết](docs/FINAL_PROJECT_REPORT.md) · [Cost Report](tuan_4/docs/COST_REPORT.md) |
 
 ## Điều hướng nhanh
 
@@ -32,15 +32,18 @@
 | --- | --- |
 | Hồ sơ Tuần 1 | [Trang Tuần 1](tuan_1/README.md) · [Markdown](tuan_1/docs/FINAL_REPORT.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx) |
 | Hồ sơ Tuần 2 | [Trang Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py) |
+| Tổng kết toàn đồ án | [Báo cáo tổng kết Phase 1, khuyến nghị & hướng mở rộng Phase 2–3](docs/FINAL_PROJECT_REPORT.md) |
+| Hồ sơ Tuần 4 | [Trang Tuần 4](tuan_4/README.md) · [Báo cáo Tuần 4](tuan_4/docs/FINAL_REPORT.md) · [Cost Report](tuan_4/docs/COST_REPORT.md) · [Cleanup Checklist](tuan_4/docs/SESSION_CHECKLIST.md) |
+| CSV và biểu đồ Tuần 4 | [Official 8Q×3reps](tuan_4/results/athena_official_8q_3reps_summary.csv) · [Codec Sweep](tuan_4/results/athena_compression_sweep_summary.csv) · [Small vs Compacted](tuan_4/results/athena_small_vs_compacted_summary.csv) · [5 biểu đồ PNG](tuan_4/results/charts/) |
 | Hồ sơ Tuần 3 | [Trang Tuần 3](tuan_3/README.md) · [Báo cáo kỹ thuật Tuần 3](tuan_3/docs/FINAL_REPORT.md) · [Security Audit](tuan_3/docs/SECURITY_AUDIT.md) · [CloudFormation IaC](tuan_3/infrastructure/benchmark-stack.json) |
 | CSV và biểu đồ Tuần 3 | [Dung lượng S3 (5M dòng)](tuan_3/results/s3_storage_5m_benchmark.csv) · [Thử nghiệm 8 truy vấn](tuan_3/results/athena_8queries_trial.csv) · [2 biểu đồ PNG](tuan_3/results/charts/) |
 | CSV và biểu đồ Tuần 2 | [Dung lượng S3 (18 biến thể)](tuan_2/results/s3_storage_benchmark.csv) · [Kiểm chứng Athena](tuan_2/results/athena_week2_validation.csv) · [3 biểu đồ PNG](tuan_2/results/charts/) |
 | CSV và biểu đồ Tuần 1 | [6 tệp CSV kết quả và metrics Athena](tuan_1/results/athena_baseline/) · [4 biểu đồ PNG](tuan_1/results/charts/) |
-| Minh chứng AWS Console & CLI | [Tuần 1 (6 ảnh + CLI)](tuan_1/evidence/) · [Tuần 2 (3 ảnh + Glue/S3)](tuan_2/evidence/) · [Tuần 3 (4 ảnh + CloudWatch/Security/IaC)](tuan_3/evidence/) |
-| Phân công và thời gian | [Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [Tuần 2 (10,0 giờ)](tuan_2/docs/WORKLOG.md) · [Tuần 3 (8,5 giờ theo phiên)](tuan_3/docs/WORKLOG.md) |
+| Minh chứng AWS Console & CLI | [Tuần 1](tuan_1/evidence/) · [Tuần 2](tuan_2/evidence/) · [Tuần 3](tuan_3/evidence/) · [Tuần 4 (`402s`, `Datapoints`, `Cost`, `Cleanup`)](tuan_4/evidence/) |
+| Phân công và thời gian | [Tổng hợp 37,50 giờ (Tuần 1–4)](worklog.csv) · [Tuần 3 (8,50h)](tuan_3/docs/WORKLOG.md) · [Tuần 4 (9,50h)](tuan_4/docs/WORKLOG.md) |
 | Kiến trúc và mã nguồn | [Sơ đồ và giải thích kiến trúc](docs/architecture.md) · [Sơ đồ PNG](docs/architecture.png) · [Scripts PowerShell/Python](tuan_1/scripts/) · [DDL & SQL Athena](tuan_1/athena/) |
 
-[Mục tiêu và phạm vi](#mục-tiêu-và-phạm-vi) · [Luồng xử lý](#luồng-xử-lý-dữ-liệu) · [Mô hình dữ liệu](#mô-hình-dữ-liệu-và-phương-pháp) · [Kết quả Tuần 1](#kết-quả-tuần-1) · [Kết quả Tuần 2](#kết-quả-tuần-2) · [Kết quả Tuần 3](#kết-quả-tuần-3) · [Cài đặt và kiểm tra](#cài-đặt-và-kiểm-tra) · [Kế hoạch tiếp theo](#kế-hoạch-tiếp-theo)
+[Mục tiêu và phạm vi](#mục-tiêu-và-phạm-vi) · [Luồng xử lý](#luồng-xử-lý-dữ-liệu) · [Mô hình dữ liệu](#mô-hình-dữ-liệu-và-phương-pháp) · [Kết quả Tuần 1](#kết-quả-tuần-1) · [Kết quả Tuần 2](#kết-quả-tuần-2) · [Kết quả Tuần 3](#kết-quả-tuần-3) · [Kết quả Tuần 4](#kết-quả-tuần-4) · [Cài đặt và kiểm tra](#cài-đặt-và-kiểm-tra)
 
 ## Mục tiêu và phạm vi
 
@@ -165,6 +168,20 @@ Trong Tuần 3 (`19/12/2026`), dữ liệu được mở rộng lên **5.000.000
 
 Chi tiết báo cáo, Security Audit, CloudFormation và nhật ký theo 4 phiên xem tại [Hồ sơ Tuần 3](tuan_3/README.md).
 
+## Kết quả Tuần 4
+
+Trong Tuần 4 (`21/12/2026`), nhóm đã hoàn tất benchmark chính thức **312 truy vấn Athena** (`192` 8Q×3reps + `30` quét codec nén + `90` small vs compacted), xác thực trực tiếp `aws glue get-job-run` `402 giây`, thu thập CloudWatch `Datapoints` thật, báo cáo chi phí AWS Cost Explorer (**`0,3661 USD`** đã ghi nhận, ước tính lũy kế `~0,52 USD` / `50,00 USD`) và xóa stack test `benchmark-formats-iac-w3` (`DELETE_COMPLETE`).
+
+- **`Parquet (GZIP)`** tối ưu chi phí nhất cho truy vấn không lọc phân vùng: `Q4` đạt **`641 ms`**, **`12,57 MiB`**, **`0,0599 USD / 1.000 truy vấn`** (rẻ hơn `CSV None` **29,5 lần**).
+- **`JSON (BZIP2)`** chậm nhất do chi phí giải nén CPU cao (`25.389 ms` ở `Q4`, chậm hơn `Parquet` **39,6 lần**).
+- **Small vs Compacted (`file_size`):** chia `200` file nhỏ làm phình dung lượng S3 **`+18,2%`** và tăng gấp đôi byte quét ở `Q4` (`25,37 MiB` so với **`12,70 MiB`** của `compacted_2`).
+
+![So sánh hiệu năng Small vs Compacted](tuan_4/results/charts/04_small_vs_compacted_parquet.png)
+
+*Hình 5. Tổng thời gian thực thi và Query Planning Time giữa `small_200`, `medium_16` và `compacted_2` (Parquet Snappy, 5 lượt lặp).*
+
+Chi tiết khuyến nghị và lộ trình Phase 2–3 xem tại [Báo cáo tổng kết toàn đồ án](docs/FINAL_PROJECT_REPORT.md) và [Hồ sơ Tuần 4](tuan_4/README.md).
+
 ## Cài đặt và kiểm tra
 
 Yêu cầu: AWS CLI v2 (`aws --version`), Python 3 (`pandas`, `matplotlib`) và thông tin xác thực AWS Learner Lab (`us-east-1`).
@@ -183,13 +200,14 @@ Yêu cầu: AWS CLI v2 (`aws --version`), Python 3 (`pandas`, `matplotlib`) và 
 python .\tuan_1\scripts\05_run_week1_baseline.py
 ```
 
-## Kế hoạch tiếp theo
+## Kết luận toàn đồ án
 
-- **Tuần 3 (18/12 – 25/12/2026):** Tích hợp quy trình tự động, thiết lập giám sát **CloudWatch** (Glue Job & Athena Workgroup), rà soát bảo mật/IAM và đóng gói hạ tầng bằng **CloudFormation IaC**.
-- **Tuần 4 (25/12 – 01/01/2027):** Chạy bộ ≥ 8 truy vấn chuẩn trên toàn bộ biến thể định dạng/nén/partition, thống kê chi phí, dọn dẹp tài nguyên và quay video demo.
+Sau 4 tuần (**37,50 giờ công xác nhận**), Phase 1 đã hoàn chỉnh trọn vẹn từ kiến trúc, hạ tầng bảo mật (S3 BPA/AES256, `LabRole`, 4 tags), tự động hóa IaC (CloudFormation), giám sát CloudWatch (`Datapoints` thật), đến thực nghiệm định lượng `> 380` truy vấn Athena trên tập `5.000.000` dòng (`375,48 MiB`). Chi phí toàn khóa dưới **1,1%** quỹ `50,00 USD` của AWS Learner Lab.
 
 ## Tài liệu chi tiết
 
+- [Báo cáo tổng kết toàn đồ án (Phase 1 & lộ trình Phase 2–3)](docs/FINAL_PROJECT_REPORT.md)
+- [Hồ sơ và kết quả Tuần 4](tuan_4/README.md) · [Cost Report](tuan_4/docs/COST_REPORT.md) · [Cleanup Checklist](tuan_4/docs/SESSION_CHECKLIST.md)
 - [Hồ sơ và kết quả Tuần 3](tuan_3/README.md) · [Báo cáo kỹ thuật Tuần 3](tuan_3/docs/FINAL_REPORT.md) · [Security Audit](tuan_3/docs/SECURITY_AUDIT.md) · [CloudFormation IaC](tuan_3/infrastructure/benchmark-stack.json)
 - [Hồ sơ và kết quả Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py)
 - [Hồ sơ và kết quả Tuần 1](tuan_1/README.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx)

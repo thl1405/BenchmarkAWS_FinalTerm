@@ -1,0 +1,5 @@
+"week","student_name","student_id","class_id","role","summary","duration_hours","evidence_path","status"
+"Tuần 1","Trần Hữu Lộc","24110275","261CLCO332779_04","Trưởng nhóm","Kiến trúc, dựng nền tảng S3/Glue/Athena (scan limit 1 GiB), baseline 50.000 dòng, 6 ảnh Console, Word/PDF/Excel","9.50","tuan_1/worklog.csv","Đã hoàn thành"
+"Tuần 2","Trần Hữu Lộc","24110275","261CLCO332779_04","Trưởng nhóm","Dataset 2M dòng (149,39 MiB), Glue Crawler & ETL 18 biến thể, kiểm chứng 18/18 bảng Athena, 3 ảnh Console","10.00","tuan_2/worklog.csv","Đã duyệt"
+"Tuần 3","Trần Hữu Lộc","24110275","261CLCO332779_04","Trưởng nhóm","Dataset 5M dòng (375,48 MiB), Glue Tags, CloudWatch Dashboard, Security Audit, CloudFormation CREATE_COMPLETE, thử nghiệm 56 truy vấn (4 phiên)","8.50","tuan_3/worklog.csv","Đã duyệt"
+"Tuần 4","Trần Hữu Lộc","24110275","261CLCO332779_04","Trưởng nhóm","Xác thực 402s ETL, CloudWatch Datapoints, benchmark chính thức 312 truy vấn (Mean/StdDev), small vs compacted, Cost Explorer, dọn stack test, báo cáo tổng kết (4 phiên)","9.50","tuan_4/worklog.csv","Đã hoàn thành"
