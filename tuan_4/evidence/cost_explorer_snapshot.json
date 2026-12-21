@@ -1,0 +1,151 @@
+﻿{
+    "captured_at_local":  "2026-12-21 21:28:30 +07:00",
+    "account_id":  "246409002077",
+    "period_start":  "2026-12-01",
+    "period_end":  "2026-12-22",
+    "cost_explorer":  {
+                          "GroupDefinitions":  [
+                                                   {
+                                                       "Type":  "DIMENSION",
+                                                       "Key":  "SERVICE"
+                                                   }
+                                               ],
+                          "ResultsByTime":  [
+                                                {
+                                                    "TimePeriod":  {
+                                                                       "Start":  "2026-12-01",
+                                                                       "End":  "2026-12-22"
+                                                                   },
+                                                    "Total":  {
+
+                                                              },
+                                                    "Groups":  [
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "AWS CloudFormation"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "32",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "AWS Glue"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0.25502928",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "565.6427840474",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "AWS Lambda"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "5.715375",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "Amazon Athena"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0.050125",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "0.010025",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "Amazon Simple Notification Service"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "8.000001056",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "Amazon Simple Storage Service"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0.0186120473",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "4641.9901573664",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "AmazonCloudWatch"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0.042295482",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "79.26860702",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   },
+                                                                   {
+                                                                       "Keys":  [
+                                                                                    "Tax"
+                                                                                ],
+                                                                       "Metrics":  {
+                                                                                       "UnblendedCost":  {
+                                                                                                             "Amount":  "0",
+                                                                                                             "Unit":  "USD"
+                                                                                                         },
+                                                                                       "UsageQuantity":  {
+                                                                                                             "Amount":  "0",
+                                                                                                             "Unit":  "N/A"
+                                                                                                         }
+                                                                                   }
+                                                                   }
+                                                               ],
+                                                    "Estimated":  true
+                                                }
+                                            ],
+                          "DimensionValueAttributes":  [
+
+                                                       ]
+                      }
+}

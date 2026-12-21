@@ -1,0 +1,42 @@
+﻿{
+    "captured_at_local":  "2026-12-21 21:28:30 +07:00",
+    "account_id":  "246409002077",
+    "region":  "us-east-1",
+    "deleted_iac_stack":  "benchmark-formats-iac-w3",
+    "running_ec2_instances":  {
+                                  "value":  [
+
+                                            ],
+                                  "Count":  0
+                              },
+    "rds_instances":  {
+                          "value":  [
+
+                                    ],
+                          "Count":  0
+                      },
+    "running_glue_jobs":  {
+                              "value":  [
+
+                                        ],
+                              "Count":  0
+                          },
+    "remaining_s3_buckets":  {
+                                 "value":  [
+                                               "benchmark-athena-results-24110275",
+                                               "benchmark-processed-24110275",
+                                               "benchmark-raw-24110275"
+                                           ],
+                                 "Count":  3
+                             },
+    "remaining_cfn_stacks":  {
+                                 "value":  [
+                                               {
+                                                   "Name":  "c240753a6036346l18949226t1w246409002077",
+                                                   "Status":  "CREATE_COMPLETE"
+                                               }
+                                           ],
+                                 "Count":  1
+                             },
+    "idle_compute_cost_risk":  "NONE"
+}

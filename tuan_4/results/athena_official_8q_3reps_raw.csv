@@ -1,0 +1,193 @@
+table_name,variant_label,query_id,query_type,rep,query_execution_id,state,engine_ms,total_ms,planning_ms,queue_ms,scanned_bytes
+orders_w3_csv_none,CSV (None),Q1_Full_Count,Metadata / Full Count,1,7b8c04c9-3498-4045-a1d7-1457fd9db4fa,SUCCEEDED,993,1169,77,91,388724812
+orders_w3_csv_none,CSV (None),Q2_Single_Col_Sum,Column Pruning (1 col),1,90064941-0838-43c9-b2f9-da047a61eb4e,SUCCEEDED,1072,1241,118,62,388724812
+orders_w3_csv_none,CSV (None),Q3_GroupBy_Category,Aggregation (category),1,62588ced-12df-4830-81b7-bcbfe6099644,SUCCEEDED,1422,1812,186,98,388724812
+orders_w3_csv_none,CSV (None),Q4_Filter_Category,Predicate Pushdown,1,7bea4d6e-f154-4656-8753-5639629572b0,SUCCEEDED,985,1152,91,93,388724812
+orders_w3_csv_none,CSV (None),Q5_Partition_Month,Partition Pruning (2025-12),1,66a9e7c0-d930-4f15-80db-5175d870645d,SUCCEEDED,1019,1189,118,60,388724812
+orders_w3_csv_none,CSV (None),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,8194704a-a2aa-40e3-b193-221965d71393,SUCCEEDED,1061,1207,0,61,388724812
+orders_w3_csv_none,CSV (None),Q7_Range_Filter,Range Filter (>2500),1,d738abca-a46c-43c0-be3e-a7390e648c7b,SUCCEEDED,1098,1254,85,92,388724812
+orders_w3_csv_none,CSV (None),Q8_TopN_Sort,Top-N Sort,1,69366a6d-080b-46a2-bee4-8446e3076d33,SUCCEEDED,1095,1363,184,106,388724812
+orders_w3_csv_gzip,CSV (GZIP),Q1_Full_Count,Metadata / Full Count,1,17037a71-3ffc-448e-9c22-40fa78c0101b,SUCCEEDED,1245,1403,61,57,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),1,77f3562a-6aee-402c-b707-a35ed69ee77d,SUCCEEDED,1932,2157,75,100,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q3_GroupBy_Category,Aggregation (category),1,7516753e-c33a-4443-bd40-094fe1042659,SUCCEEDED,2366,2725,189,62,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q4_Filter_Category,Predicate Pushdown,1,566e0d0e-9c89-472d-8f29-63c08143ba86,SUCCEEDED,1836,1971,84,58,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),1,d5b430cc-429c-4ecc-8ed5-fb0bd5b99ae1,SUCCEEDED,1904,2097,79,90,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,87e298d6-6687-4dc8-9977-533c603059fe,SUCCEEDED,2266,2433,93,59,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q7_Range_Filter,Range Filter (>2500),1,760518f3-5c9b-470a-8d19-4f01c83d3dc5,SUCCEEDED,2236,2433,88,94,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q8_TopN_Sort,Top-N Sort,1,97d0316a-122b-49d0-b564-29460cbbcc1f,SUCCEEDED,1970,2174,105,92,99695876
+orders_w3_json_gzip,JSON (GZIP),Q1_Full_Count,Metadata / Full Count,1,e346ad29-1cbc-4ec0-92f9-3f65f540489d,SUCCEEDED,1919,2053,62,59,125887155
+orders_w3_json_gzip,JSON (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),1,3e631540-61ad-4040-ac47-63ee9ad955e3,SUCCEEDED,4649,4820,64,101,125887155
+orders_w3_json_gzip,JSON (GZIP),Q3_GroupBy_Category,Aggregation (category),1,9fcbcaf5-98ea-4632-9143-be413c7658e4,SUCCEEDED,5166,5323,63,64,125887155
+orders_w3_json_gzip,JSON (GZIP),Q4_Filter_Category,Predicate Pushdown,1,99d8e30c-bda4-40d2-b0eb-4c21ad2490ba,SUCCEEDED,4345,4506,94,90,125887155
+orders_w3_json_gzip,JSON (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),1,3a08691c-f34c-4b3d-8440-7e3869fd8bd6,SUCCEEDED,5025,5185,67,57,125887155
+orders_w3_json_gzip,JSON (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,181b1556-bb8a-489d-bfcf-29be156aa7d0,SUCCEEDED,5583,5722,72,58,125887155
+orders_w3_json_gzip,JSON (GZIP),Q7_Range_Filter,Range Filter (>2500),1,8a6be860-744e-4cc6-8d8d-addd8b8144b4,SUCCEEDED,4825,5062,74,116,125887155
+orders_w3_json_gzip,JSON (GZIP),Q8_TopN_Sort,Top-N Sort,1,b78da69f-dc5c-49f2-8e0f-572abe854750,SUCCEEDED,5237,5422,146,91,125887155
+orders_w3_avro_snappy,Avro (Snappy),Q1_Full_Count,Metadata / Full Count,1,175cc9cb-1e24-4cc8-81f1-292a3daa156b,SUCCEEDED,1341,1514,61,61,173700829
+orders_w3_avro_snappy,Avro (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),1,b4ea0d6c-2f28-4eee-8278-1fa721f9f6d9,SUCCEEDED,1143,1295,69,74,173701636
+orders_w3_avro_snappy,Avro (Snappy),Q3_GroupBy_Category,Aggregation (category),1,bce47210-1857-4440-be24-cb6ab27d5bdb,SUCCEEDED,1211,1402,90,66,173704396
+orders_w3_avro_snappy,Avro (Snappy),Q4_Filter_Category,Predicate Pushdown,1,0fb2629c-e1cc-4620-acbd-c4e0ad3ce7a9,SUCCEEDED,1157,1341,91,85,173702003
+orders_w3_avro_snappy,Avro (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),1,0be6d834-37b3-44ec-8ae7-545855f75fd7,SUCCEEDED,1293,1448,89,68,173703985
+orders_w3_avro_snappy,Avro (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,72a1b4d7-f770-4911-9e33-0c210b1bffba,SUCCEEDED,1098,1226,67,61,173702049
+orders_w3_avro_snappy,Avro (Snappy),Q7_Range_Filter,Range Filter (>2500),1,91ba2d96-c2cf-4392-9185-e32d19a495e2,SUCCEEDED,1071,1197,69,56,173706501
+orders_w3_avro_snappy,Avro (Snappy),Q8_TopN_Sort,Top-N Sort,1,27edcfdb-4504-4abf-9bfd-d90c8a723a42,SUCCEEDED,1151,1284,123,61,173704475
+orders_w3_orc_snappy,ORC (Snappy),Q1_Full_Count,Metadata / Full Count,1,c64c38c4-e271-425d-9aec-8f22235cd936,SUCCEEDED,1129,1521,117,60,66770
+orders_w3_orc_snappy,ORC (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),1,f9c0252b-b482-476b-a4c6-d151a0f92551,SUCCEEDED,1609,1805,106,112,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q3_GroupBy_Category,Aggregation (category),1,9850490a-c45d-46ec-ada6-736a61d4c79b,SUCCEEDED,823,983,83,60,27562592
+orders_w3_orc_snappy,ORC (Snappy),Q4_Filter_Category,Predicate Pushdown,1,79927a36-2ec8-4b3a-8aa4-b7abd654b7a6,SUCCEEDED,1222,1427,189,101,26986173
+orders_w3_orc_snappy,ORC (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),1,a67e76ec-ae9a-4703-91f7-3e9973dcc55a,SUCCEEDED,793,950,126,56,34983749
+orders_w3_orc_snappy,ORC (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,178b79da-1de4-4db0-804c-3daf230f16c7,SUCCEEDED,1204,1346,71,56,29758716
+orders_w3_orc_snappy,ORC (Snappy),Q7_Range_Filter,Range Filter (>2500),1,2f68ed99-4b38-4a38-b198-098def7dea04,SUCCEEDED,650,794,88,76,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q8_TopN_Sort,Top-N Sort,1,26980622-ecd4-45ad-b87a-953fc41008ef,SUCCEEDED,978,1142,108,63,29474505
+orders_w3_parquet_snappy,Parquet (Snappy),Q1_Full_Count,Metadata / Full Count,1,9383f194-55e0-4685-bb5c-b1267188186e,SUCCEEDED,683,828,73,60,0
+orders_w3_parquet_snappy,Parquet (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),1,8d5bc74f-700e-41a1-b017-b34a4a362f74,SUCCEEDED,849,981,65,61,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q3_GroupBy_Category,Aggregation (category),1,7ddd555e-2b8b-425f-9984-30c0ee82e584,SUCCEEDED,535,672,59,65,26584706
+orders_w3_parquet_snappy,Parquet (Snappy),Q4_Filter_Category,Predicate Pushdown,1,fa4906d6-7675-4942-889c-69aec8d13f63,SUCCEEDED,577,737,76,59,13985846
+orders_w3_parquet_snappy,Parquet (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),1,3c63324d-ece2-4704-9654-e43dc4965d2a,SUCCEEDED,3286,3428,80,67,29758436
+orders_w3_parquet_snappy,Parquet (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,4daee1a6-484b-4ac3-a6da-c42bffaf507c,SUCCEEDED,602,733,73,63,27855667
+orders_w3_parquet_snappy,Parquet (Snappy),Q7_Range_Filter,Range Filter (>2500),1,dfd85d3d-91e9-4902-8c00-a8833cbafa97,SUCCEEDED,626,808,82,93,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q8_TopN_Sort,Top-N Sort,1,d3c1e5ec-1d45-4dd7-a254-89f8d231bfca,SUCCEEDED,678,802,71,58,27855296
+orders_w3_parquet_gzip,Parquet (GZIP),Q1_Full_Count,Metadata / Full Count,1,0cc98fdd-4665-4755-9cdc-63ced2055387,SUCCEEDED,611,745,65,58,0
+orders_w3_parquet_gzip,Parquet (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),1,dbdc01b1-9f0c-46a8-aa26-ec65ee7b717e,SUCCEEDED,798,929,187,61,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q3_GroupBy_Category,Aggregation (category),1,116f1657-49d0-447f-a620-2f7acd77f81c,SUCCEEDED,767,969,138,93,18262747
+orders_w3_parquet_gzip,Parquet (GZIP),Q4_Filter_Category,Predicate Pushdown,1,4f873b39-3272-4370-ae6d-706a815f6d77,SUCCEEDED,671,816,68,56,13182308
+orders_w3_parquet_gzip,Parquet (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),1,be249b17-4901-419b-8e2f-566554ce21ae,SUCCEEDED,788,942,81,58,20974197
+orders_w3_parquet_gzip,Parquet (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,771eb317-cf2c-470c-89a1-ad1a91aba1c9,SUCCEEDED,812,1037,137,79,19197813
+orders_w3_parquet_gzip,Parquet (GZIP),Q7_Range_Filter,Range Filter (>2500),1,29060ace-deee-4aeb-b575-ce5672f12793,SUCCEEDED,900,1116,219,70,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q8_TopN_Sort,Top-N Sort,1,9541154a-fd32-4e6c-9c79-cbc431e19574,SUCCEEDED,670,826,69,61,19537949
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q1_Full_Count,Metadata / Full Count,1,661b3e36-767a-4eaa-a03d-a53f4c0fe06e,SUCCEEDED,1188,1342,524,56,0
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q2_Single_Col_Sum,Column Pruning (1 col),1,2c6e5dc4-079a-4cc2-8213-13ca38e51602,SUCCEEDED,1435,1611,512,81,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q3_GroupBy_Category,Aggregation (category),1,ff524455-fd74-46b3-8e69-2bb9f89dceba,SUCCEEDED,1021,1145,459,58,26589508
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q4_Filter_Category,Predicate Pushdown,1,67937f5d-43ad-483e-ac2b-760d1d297cdc,SUCCEEDED,1101,1254,393,57,17463431
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q5_Partition_Month,Partition Pruning (2025-12),1,2c11485b-b665-4bad-84a9-301a8fa0fe8f,SUCCEEDED,1112,1359,528,111,1090292
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,1,c5852ceb-c7cc-4772-b223-e64103cd0749,SUCCEEDED,1653,1786,508,56,27861989
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q7_Range_Filter,Range Filter (>2500),1,09a216a1-dab7-45ba-b8a1-9dfe2389aa9e,SUCCEEDED,2365,2587,434,99,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q8_TopN_Sort,Top-N Sort,1,cc6920fa-f0da-48f8-a1b9-a8734b571fe2,SUCCEEDED,1531,1708,487,67,27861776
+orders_w3_csv_none,CSV (None),Q1_Full_Count,Metadata / Full Count,2,64538df9-c2bd-429f-a3db-794cad3e12e7,SUCCEEDED,862,1008,146,60,388724812
+orders_w3_csv_none,CSV (None),Q2_Single_Col_Sum,Column Pruning (1 col),2,24caa538-41c1-4639-9dcf-b250fdc65979,SUCCEEDED,821,947,95,53,388724812
+orders_w3_csv_none,CSV (None),Q3_GroupBy_Category,Aggregation (category),2,c4272470-5f89-4eee-bfc6-8a4e5041c383,SUCCEEDED,1017,1157,91,61,388724812
+orders_w3_csv_none,CSV (None),Q4_Filter_Category,Predicate Pushdown,2,3cf8ced6-bc1e-4720-b02c-97551defaaf5,SUCCEEDED,992,1184,204,58,388724812
+orders_w3_csv_none,CSV (None),Q5_Partition_Month,Partition Pruning (2025-12),2,ef2578ab-86d4-4836-bf2b-d5213a699f5e,SUCCEEDED,1074,1321,119,152,388724812
+orders_w3_csv_none,CSV (None),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,c0af93ff-0131-4c59-8a67-2451e1d7b40a,SUCCEEDED,1180,1373,96,104,388724812
+orders_w3_csv_none,CSV (None),Q7_Range_Filter,Range Filter (>2500),2,6e0e2fb8-194e-4e74-870d-a02f5d8d9875,SUCCEEDED,926,1065,164,60,388724812
+orders_w3_csv_none,CSV (None),Q8_TopN_Sort,Top-N Sort,2,57600653-0efe-41ca-acd5-2ac60ea0d707,SUCCEEDED,1221,1400,108,66,388724812
+orders_w3_csv_gzip,CSV (GZIP),Q1_Full_Count,Metadata / Full Count,2,1b352a43-9a08-4173-926b-eacc3d75eaf8,SUCCEEDED,1204,1368,59,69,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),2,4f9a4d4e-f86e-444a-8c46-7d778b761160,SUCCEEDED,1633,1837,58,94,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q3_GroupBy_Category,Aggregation (category),2,7ff20d62-6302-49b4-bc62-0918f279e143,SUCCEEDED,2105,2258,79,64,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q4_Filter_Category,Predicate Pushdown,2,7ae6d467-9721-467c-bf69-bd44c1e670f7,SUCCEEDED,1688,1841,82,63,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),2,eab8fcef-a886-4bcc-b3de-1b28944ef8db,SUCCEEDED,1935,2094,106,51,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,4d840d67-d493-41e3-8e15-72369e142938,SUCCEEDED,2302,2475,85,97,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q7_Range_Filter,Range Filter (>2500),2,b32e9b15-d43f-4f8b-96f4-8f39b4129b14,SUCCEEDED,1874,2010,73,57,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q8_TopN_Sort,Top-N Sort,2,f14bba98-9250-457d-aad6-fbd3e64e0d05,SUCCEEDED,2555,2689,85,66,99695876
+orders_w3_json_gzip,JSON (GZIP),Q1_Full_Count,Metadata / Full Count,2,cb3f9313-417c-4b79-87b4-4aa562a68efb,SUCCEEDED,1716,1852,65,54,125887155
+orders_w3_json_gzip,JSON (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),2,3b8ee9ef-c0e3-45bf-a122-cd34eb59db0d,SUCCEEDED,4719,4883,76,72,125887155
+orders_w3_json_gzip,JSON (GZIP),Q3_GroupBy_Category,Aggregation (category),2,cddcad69-ed65-4d57-abc7-4854e8a6a729,SUCCEEDED,4656,4789,70,67,125887155
+orders_w3_json_gzip,JSON (GZIP),Q4_Filter_Category,Predicate Pushdown,2,fabd9c40-77c6-45fa-baae-d3ae03ab0a80,SUCCEEDED,4817,4977,110,62,125887155
+orders_w3_json_gzip,JSON (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),2,d5d83de1-7ac3-4173-bd40-25e35a20b043,SUCCEEDED,5334,5469,78,84,125887155
+orders_w3_json_gzip,JSON (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,6dcd3369-ffbd-4ee8-b3c8-4a553a791d3d,SUCCEEDED,5288,5444,129,55,125887155
+orders_w3_json_gzip,JSON (GZIP),Q7_Range_Filter,Range Filter (>2500),2,0f362a60-1d1d-4f1a-9d1d-52771b2409cd,SUCCEEDED,5065,5246,95,82,125887155
+orders_w3_json_gzip,JSON (GZIP),Q8_TopN_Sort,Top-N Sort,2,0ac415d5-0fea-43bd-994f-a6f70f47937a,SUCCEEDED,5102,5293,68,108,125887155
+orders_w3_avro_snappy,Avro (Snappy),Q1_Full_Count,Metadata / Full Count,2,c99b3f19-7b7d-4fab-a9ea-dd2a9f1222a6,SUCCEEDED,1177,1324,50,53,173705597
+orders_w3_avro_snappy,Avro (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),2,c47f1a8a-a3ed-47bd-99cf-70cdbec6e8c9,SUCCEEDED,1425,1580,79,54,173704139
+orders_w3_avro_snappy,Avro (Snappy),Q3_GroupBy_Category,Aggregation (category),2,9c5d348c-283e-4cba-b167-8e28d5182fe9,SUCCEEDED,1580,1767,72,92,173701673
+orders_w3_avro_snappy,Avro (Snappy),Q4_Filter_Category,Predicate Pushdown,2,63898bac-ec11-4633-a0f5-7283f6912901,SUCCEEDED,1058,1238,71,91,173707240
+orders_w3_avro_snappy,Avro (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),2,94ad280e-d41e-48ea-87f2-ed282453e29f,SUCCEEDED,1098,1276,87,56,173702745
+orders_w3_avro_snappy,Avro (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,a32c0799-5952-47b3-99a6-d278887a8232,SUCCEEDED,1177,1340,68,84,173705966
+orders_w3_avro_snappy,Avro (Snappy),Q7_Range_Filter,Range Filter (>2500),2,144a31a4-5234-443b-b0a7-8cb2eed11edd,SUCCEEDED,1026,1222,97,57,173706113
+orders_w3_avro_snappy,Avro (Snappy),Q8_TopN_Sort,Top-N Sort,2,2e821f5e-adac-4410-9513-1ae91d390d81,SUCCEEDED,1386,1544,96,59,173704133
+orders_w3_orc_snappy,ORC (Snappy),Q1_Full_Count,Metadata / Full Count,2,9f95ed60-8936-4caa-b09b-5c4328f6a921,SUCCEEDED,577,708,86,68,66770
+orders_w3_orc_snappy,ORC (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),2,cd39ed24-54eb-4c82-aa6d-fc99012ce9b5,SUCCEEDED,906,1048,113,67,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q3_GroupBy_Category,Aggregation (category),2,aca7cbd1-85f3-403f-a9f8-cfc95d0ef45f,SUCCEEDED,978,1158,107,110,27562592
+orders_w3_orc_snappy,ORC (Snappy),Q4_Filter_Category,Predicate Pushdown,2,b3331cbb-5aa1-493c-8886-f67ca2f3f983,SUCCEEDED,1022,1173,113,58,26986173
+orders_w3_orc_snappy,ORC (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),2,2de58047-0fdd-442a-a518-9f0e6406975b,SUCCEEDED,1060,1213,114,55,34983749
+orders_w3_orc_snappy,ORC (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,f4b837c4-9e42-4e3e-ac71-41d3ff63163a,SUCCEEDED,1024,1156,0,64,29758716
+orders_w3_orc_snappy,ORC (Snappy),Q7_Range_Filter,Range Filter (>2500),2,78722cd5-04c6-4316-8ce6-888e92a7f656,SUCCEEDED,677,870,84,96,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q8_TopN_Sort,Top-N Sort,2,8a765bde-ff3a-4c19-8f7e-a11b8b146dbf,SUCCEEDED,959,1154,108,100,29474505
+orders_w3_parquet_snappy,Parquet (Snappy),Q1_Full_Count,Metadata / Full Count,2,b58b9e9d-26a5-498a-8524-c7e5faf6c9f6,SUCCEEDED,553,777,128,95,0
+orders_w3_parquet_snappy,Parquet (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),2,684b5239-7c0a-4d55-96e8-745146cc238f,SUCCEEDED,619,819,74,91,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q3_GroupBy_Category,Aggregation (category),2,325063d1-b27a-4bc0-ac17-6b0c577361dd,SUCCEEDED,800,939,80,60,26584706
+orders_w3_parquet_snappy,Parquet (Snappy),Q4_Filter_Category,Predicate Pushdown,2,62cb55a2-ec88-4e74-84a7-09ae93854f49,SUCCEEDED,738,897,85,59,13985846
+orders_w3_parquet_snappy,Parquet (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),2,56319599-8fed-4540-85c1-0c60db298699,SUCCEEDED,773,997,79,103,29758436
+orders_w3_parquet_snappy,Parquet (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,fe2ab4da-c2e0-48e0-bdfa-ad1329fcfd16,SUCCEEDED,1820,1965,81,62,27855667
+orders_w3_parquet_snappy,Parquet (Snappy),Q7_Range_Filter,Range Filter (>2500),2,6b92d8d5-8095-4878-ac3b-6fb6a0155b2c,SUCCEEDED,617,775,81,65,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q8_TopN_Sort,Top-N Sort,2,35fe5cc8-6e51-42fc-9860-fa1f0ab8a39a,SUCCEEDED,597,756,54,68,27855296
+orders_w3_parquet_gzip,Parquet (GZIP),Q1_Full_Count,Metadata / Full Count,2,e9f40225-6165-47a9-9892-d46a75e4a314,SUCCEEDED,599,773,58,93,0
+orders_w3_parquet_gzip,Parquet (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),2,1a67e0dd-ecd4-4f21-92c4-d87b8cc2fc34,SUCCEEDED,622,799,71,87,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q3_GroupBy_Category,Aggregation (category),2,3597df38-e2c4-4a56-b791-37e59b4f1cbe,SUCCEEDED,681,820,77,68,18262747
+orders_w3_parquet_gzip,Parquet (GZIP),Q4_Filter_Category,Predicate Pushdown,2,d58fd527-ba30-484f-9729-2e602950fec6,SUCCEEDED,620,770,66,64,13182308
+orders_w3_parquet_gzip,Parquet (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),2,1e689495-5331-4cea-9cd4-a264aab31b3f,SUCCEEDED,746,952,94,70,20974197
+orders_w3_parquet_gzip,Parquet (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,0e6cec41-164f-467e-8bb6-bf51305be600,SUCCEEDED,1385,1557,191,64,19197813
+orders_w3_parquet_gzip,Parquet (GZIP),Q7_Range_Filter,Range Filter (>2500),2,e32c4747-5f8d-47d8-b85f-d3691f2e8eab,SUCCEEDED,822,960,73,57,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q8_TopN_Sort,Top-N Sort,2,7f25c170-7e4a-4c73-a2e3-c4c7522317f1,SUCCEEDED,650,800,73,72,19537949
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q1_Full_Count,Metadata / Full Count,2,c0d20650-884d-4a79-9dee-42c1388631be,SUCCEEDED,827,943,397,59,0
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q2_Single_Col_Sum,Column Pruning (1 col),2,808b339b-126a-49f6-a174-a51ea320d740,SUCCEEDED,1992,2194,1294,96,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q3_GroupBy_Category,Aggregation (category),2,079f80a7-bd66-4302-b546-e52142918e3a,SUCCEEDED,991,1133,531,80,26589508
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q4_Filter_Category,Predicate Pushdown,2,aa47c44d-df11-4b19-933f-72e270014862,SUCCEEDED,1140,1310,473,54,17463431
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q5_Partition_Month,Partition Pruning (2025-12),2,fbcff99b-e0db-443c-8efd-0f685fbf1454,SUCCEEDED,1361,1505,948,55,1090292
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,2,074846d6-ff88-4aaf-a74d-677db7327bbe,SUCCEEDED,1024,1200,382,76,27861989
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q7_Range_Filter,Range Filter (>2500),2,582482ec-415a-48ee-91e2-9737d94cb3d8,SUCCEEDED,2779,2965,2068,102,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q8_TopN_Sort,Top-N Sort,2,59d1345d-257a-498d-86e4-a79cc8e2f617,SUCCEEDED,1015,1165,395,66,27861776
+orders_w3_csv_none,CSV (None),Q1_Full_Count,Metadata / Full Count,3,4a2f8467-a057-4f5c-8495-ba95f3284d20,SUCCEEDED,1481,1848,232,79,388724812
+orders_w3_csv_none,CSV (None),Q2_Single_Col_Sum,Column Pruning (1 col),3,54534663-43cb-457a-b036-5cf714a323f4,SUCCEEDED,1138,1293,80,56,388724812
+orders_w3_csv_none,CSV (None),Q3_GroupBy_Category,Aggregation (category),3,0ab0705d-096f-47fe-a4ab-0746f570f9a0,SUCCEEDED,875,1004,86,62,388724812
+orders_w3_csv_none,CSV (None),Q4_Filter_Category,Predicate Pushdown,3,26f57cea-90e6-4d43-b955-1d7c0e337853,SUCCEEDED,978,1190,0,112,388724812
+orders_w3_csv_none,CSV (None),Q5_Partition_Month,Partition Pruning (2025-12),3,1556e1c2-b9ef-4308-b7f4-1d652d0b422e,SUCCEEDED,990,1136,99,75,388724812
+orders_w3_csv_none,CSV (None),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,42f084c7-9cd8-4d98-8348-574982c0cf5e,SUCCEEDED,1164,1314,159,64,388724812
+orders_w3_csv_none,CSV (None),Q7_Range_Filter,Range Filter (>2500),3,7e3b27b5-2524-4bb5-97b7-1090416791da,SUCCEEDED,1153,1296,166,61,388724812
+orders_w3_csv_none,CSV (None),Q8_TopN_Sort,Top-N Sort,3,93ff4b66-d3f0-4db1-b74e-c4c9c059bb84,SUCCEEDED,1110,1294,90,99,388724812
+orders_w3_csv_gzip,CSV (GZIP),Q1_Full_Count,Metadata / Full Count,3,b0f49e9f-e579-485f-b0e4-03236f1528c2,SUCCEEDED,1245,1373,77,64,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,3b872884-46c3-4439-83b3-e538e34a10cc,SUCCEEDED,1734,1886,76,64,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q3_GroupBy_Category,Aggregation (category),3,979c4beb-920c-4a28-b351-449a6c9e8850,SUCCEEDED,1920,2126,62,90,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q4_Filter_Category,Predicate Pushdown,3,1cfe06ed-5d0a-40a2-abcf-380366de9719,SUCCEEDED,1934,2217,0,53,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),3,1cbab116-bf56-46ce-9526-b25d2c9aef15,SUCCEEDED,1963,2121,65,56,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,ed05f9ec-27dc-40ca-9467-d51d2af285cf,SUCCEEDED,1883,2034,68,87,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q7_Range_Filter,Range Filter (>2500),3,26d67905-5376-4e34-8a94-5fafcb580526,SUCCEEDED,1712,1863,73,57,99695876
+orders_w3_csv_gzip,CSV (GZIP),Q8_TopN_Sort,Top-N Sort,3,ba0ba215-07b5-4cd6-ab5c-37098d1e4a45,SUCCEEDED,2046,2185,77,69,99695876
+orders_w3_json_gzip,JSON (GZIP),Q1_Full_Count,Metadata / Full Count,3,830aa5ea-5b04-4844-ac63-695edac7e18e,SUCCEEDED,2295,2468,58,92,125887155
+orders_w3_json_gzip,JSON (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,bae967b7-8d94-45bb-8bd9-56f843378d2f,SUCCEEDED,5137,5305,73,70,125887155
+orders_w3_json_gzip,JSON (GZIP),Q3_GroupBy_Category,Aggregation (category),3,be377a91-1a1b-4534-9277-9f6e8f95d581,SUCCEEDED,6932,7095,149,64,125887155
+orders_w3_json_gzip,JSON (GZIP),Q4_Filter_Category,Predicate Pushdown,3,1b16535c-154b-4ace-b481-c5d3d3607d66,SUCCEEDED,4865,5037,76,66,125887155
+orders_w3_json_gzip,JSON (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),3,11348c88-19e1-4e64-a671-5c5393acee97,SUCCEEDED,5332,5491,73,64,125887155
+orders_w3_json_gzip,JSON (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,d86db6bc-7fc7-45bf-8266-68c3891365c8,SUCCEEDED,5051,5247,75,108,125887155
+orders_w3_json_gzip,JSON (GZIP),Q7_Range_Filter,Range Filter (>2500),3,22acdafa-8f21-4cc1-8ef1-e29ffedd7dab,SUCCEEDED,4400,4542,78,57,125887155
+orders_w3_json_gzip,JSON (GZIP),Q8_TopN_Sort,Top-N Sort,3,5248a8b9-aa2e-4eaa-9dfa-2fd3b006dedf,SUCCEEDED,5117,5288,64,60,125887155
+orders_w3_avro_snappy,Avro (Snappy),Q1_Full_Count,Metadata / Full Count,3,b3eaf099-9113-4b5d-bbf3-8ab4edec4782,SUCCEEDED,1152,1287,81,56,173702745
+orders_w3_avro_snappy,Avro (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,261aa18e-415b-4506-bb89-5981b2950910,SUCCEEDED,1284,1462,82,68,173706645
+orders_w3_avro_snappy,Avro (Snappy),Q3_GroupBy_Category,Aggregation (category),3,ed5d8876-3c5c-4038-91fb-d1c782b355c7,SUCCEEDED,1397,1597,86,98,173702410
+orders_w3_avro_snappy,Avro (Snappy),Q4_Filter_Category,Predicate Pushdown,3,dc5664e0-f720-46fa-b220-03b420f5cd86,SUCCEEDED,1705,2037,97,57,173704969
+orders_w3_avro_snappy,Avro (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),3,35cc6823-1aaf-42c2-80c2-e85c3b9d49c3,SUCCEEDED,1098,1260,85,94,173705361
+orders_w3_avro_snappy,Avro (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,3310975a-bf02-41e4-85be-4d966aa1f953,SUCCEEDED,1593,1804,87,67,173702729
+orders_w3_avro_snappy,Avro (Snappy),Q7_Range_Filter,Range Filter (>2500),3,6aba8a7f-b090-41fd-bdd3-3e632288c424,SUCCEEDED,1046,1228,77,82,173700693
+orders_w3_avro_snappy,Avro (Snappy),Q8_TopN_Sort,Top-N Sort,3,68f6d8fd-8c46-444a-ad7d-1ad8f074134a,SUCCEEDED,1160,1319,79,92,173703985
+orders_w3_orc_snappy,ORC (Snappy),Q1_Full_Count,Metadata / Full Count,3,67a86035-1181-40b5-85f3-3d8cbb023b4d,SUCCEEDED,595,777,74,67,66770
+orders_w3_orc_snappy,ORC (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,e794a1ec-a809-46e0-9b32-3fcef2d4cdb3,SUCCEEDED,1239,1557,121,60,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q3_GroupBy_Category,Aggregation (category),3,c4b98698-981f-4b16-bffd-5089d76826de,SUCCEEDED,907,1073,88,101,27562592
+orders_w3_orc_snappy,ORC (Snappy),Q4_Filter_Category,Predicate Pushdown,3,66425a2c-c2f9-4d00-8f5b-cd92758a92ab,SUCCEEDED,789,950,94,87,26986173
+orders_w3_orc_snappy,ORC (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),3,c95132f6-9b3e-49b9-a704-7ae66a1c0fce,SUCCEEDED,1167,1332,119,100,34983749
+orders_w3_orc_snappy,ORC (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,2c04f9da-fea8-415e-9e7b-c8b6bcbd8645,SUCCEEDED,1086,1270,95,101,29758716
+orders_w3_orc_snappy,ORC (Snappy),Q7_Range_Filter,Range Filter (>2500),3,f3a7e251-f307-4c22-8ca0-94f60d33f370,SUCCEEDED,740,923,70,81,24747016
+orders_w3_orc_snappy,ORC (Snappy),Q8_TopN_Sort,Top-N Sort,3,d7aa2812-8abe-46ce-842e-983abfd106bf,SUCCEEDED,923,1068,82,62,29474505
+orders_w3_parquet_snappy,Parquet (Snappy),Q1_Full_Count,Metadata / Full Count,3,f9a19890-62fc-482c-afe6-8eee01b054b9,SUCCEEDED,407,558,55,62,0
+orders_w3_parquet_snappy,Parquet (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,b252387c-f732-4417-b71c-34daaf2770b4,SUCCEEDED,641,768,62,68,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q3_GroupBy_Category,Aggregation (category),3,782d6eaf-0592-41ba-80ac-01f7dc9db1ce,SUCCEEDED,641,757,66,61,26584706
+orders_w3_parquet_snappy,Parquet (Snappy),Q4_Filter_Category,Predicate Pushdown,3,d233d36a-93bc-4a9b-bad0-9508b1d6ed58,SUCCEEDED,609,856,66,146,13985846
+orders_w3_parquet_snappy,Parquet (Snappy),Q5_Partition_Month,Partition Pruning (2025-12),3,680e46b0-b40a-4893-8f47-6e7a84a137f2,SUCCEEDED,752,887,93,58,29758436
+orders_w3_parquet_snappy,Parquet (Snappy),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,e397179f-26d4-4cd3-ae94-742f82ccc9b8,SUCCEEDED,616,764,58,77,27855667
+orders_w3_parquet_snappy,Parquet (Snappy),Q7_Range_Filter,Range Filter (>2500),3,d688bf63-e8dc-484e-b9ea-0481d8d5b9f5,SUCCEEDED,690,830,80,61,24689041
+orders_w3_parquet_snappy,Parquet (Snappy),Q8_TopN_Sort,Top-N Sort,3,617650b2-1540-493a-8fd4-101cb1e91d12,SUCCEEDED,702,898,143,65,27855296
+orders_w3_parquet_gzip,Parquet (GZIP),Q1_Full_Count,Metadata / Full Count,3,9fdfb7a4-ebeb-4e51-b2da-a35ee72d728e,SUCCEEDED,508,676,60,66,0
+orders_w3_parquet_gzip,Parquet (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,d6fecbe3-fc8e-4935-9e1b-49c570b7b8a0,SUCCEEDED,595,741,63,55,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q3_GroupBy_Category,Aggregation (category),3,a5cf6c33-fef8-4baa-b63b-013b9b9eb55c,SUCCEEDED,560,730,54,95,18262747
+orders_w3_parquet_gzip,Parquet (GZIP),Q4_Filter_Category,Predicate Pushdown,3,a760fcc2-4e3a-4ded-b7fb-f95d78e9c801,SUCCEEDED,632,772,75,60,13182308
+orders_w3_parquet_gzip,Parquet (GZIP),Q5_Partition_Month,Partition Pruning (2025-12),3,95ba85cc-96d5-46a6-881a-f59c5a1f161b,SUCCEEDED,887,1040,84,69,20974197
+orders_w3_parquet_gzip,Parquet (GZIP),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,e8ab6e1e-2cf0-4e2e-86fd-bc11dbfba5aa,SUCCEEDED,771,910,63,61,19197813
+orders_w3_parquet_gzip,Parquet (GZIP),Q7_Range_Filter,Range Filter (>2500),3,1dc38d3b-57e1-4d40-a823-16c2bbe202c9,SUCCEEDED,1298,1428,189,54,16464345
+orders_w3_parquet_gzip,Parquet (GZIP),Q8_TopN_Sort,Top-N Sort,3,b31a5fee-eab6-4eef-bfff-678b34e08f0a,SUCCEEDED,642,786,78,63,19537949
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q1_Full_Count,Metadata / Full Count,3,00b221f1-d12c-469e-9d36-0edfd9d889f7,SUCCEEDED,875,1058,438,85,0
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q2_Single_Col_Sum,Column Pruning (1 col),3,d5f02011-0557-4775-8e12-6774ec98b5f1,SUCCEEDED,1061,1246,525,98,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q3_GroupBy_Category,Aggregation (category),3,38863048-0289-4a51-8acd-9b5f491528eb,SUCCEEDED,732,905,328,61,26589508
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q4_Filter_Category,Predicate Pushdown,3,524daa08-b300-47e0-9d9c-e72049edf369,SUCCEEDED,1146,1294,495,57,17463431
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q5_Partition_Month,Partition Pruning (2025-12),3,48a70ad9-7331-4967-a45e-1c26981c084b,SUCCEEDED,895,1055,539,60,1090292
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q6_Multi_Dim_GroupBy,Multi-col GroupBy,3,d5084757-94b7-4c8f-96d0-e224c4100450,SUCCEEDED,1464,1637,565,102,27861989
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q7_Range_Filter,Range Filter (>2500),3,06a21326-6a4e-41a4-ae16-3dfc3b6d93e8,SUCCEEDED,2398,2574,1784,81,24691671
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q8_TopN_Sort,Top-N Sort,3,83ce5503-9bf5-4450-bd76-4d42f306f6ed,SUCCEEDED,1084,1215,500,55,27861776

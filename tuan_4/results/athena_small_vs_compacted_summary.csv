@@ -1,0 +1,19 @@
+layout,table_name,query_id,query_type,runs,engine_mean_ms,engine_std_ms,engine_min_ms,engine_max_ms,total_mean_ms,planning_mean_ms,scanned_mean_bytes,scanned_std_bytes,scanned_mean_mib,est_cost_usd_per_1000q
+compacted_2,orders_w4_parquet_compacted_2,Q1_Full_Count,Metadata / Full Count,5,584.2,102.92,441,732,761.6,80.8,0.0,0.0,0.0,0.0
+compacted_2,orders_w4_parquet_compacted_2,Q2_Single_Col_Sum,Column Pruning (1 col),5,714.2,96.45,613,848,883.0,69.6,24688930.0,0.0,23.5452,0.1123
+compacted_2,orders_w4_parquet_compacted_2,Q3_GroupBy_Category,Aggregation (category),5,780.6,85.76,707,915,949.4,77.0,26584375.0,0.0,25.3528,0.1209
+compacted_2,orders_w4_parquet_compacted_2,Q4_Filter_Category,Predicate Pushdown,5,704.2,56.87,649,788,853.0,82.6,13312775.0,0.0,12.6961,0.0605
+compacted_2,orders_w4_parquet_compacted_2,Q6_Multi_Dim_GroupBy,Multi-col GroupBy,5,847.6,27.77,814,886,1013.2,71.6,27855184.0,0.0,26.5648,0.1267
+compacted_2,orders_w4_parquet_compacted_2,Q8_TopN_Sort,Top-N Sort,5,738.4,53.62,691,822,888.4,65.8,27854799.0,0.0,26.5644,0.1267
+medium_16,orders_w4_parquet_medium_16,Q1_Full_Count,Metadata / Full Count,5,518.4,176.15,397,818,672.0,57.4,0.0,0.0,0.0,0.0
+medium_16,orders_w4_parquet_medium_16,Q2_Single_Col_Sum,Column Pruning (1 col),5,863.8,680.83,453,2070,1025.4,52.0,24691388.0,0.0,23.5475,0.1123
+medium_16,orders_w4_parquet_medium_16,Q3_GroupBy_Category,Aggregation (category),5,607.6,83.2,517,698,761.4,73.6,26588278.0,0.0,25.3566,0.1209
+medium_16,orders_w4_parquet_medium_16,Q4_Filter_Category,Predicate Pushdown,5,709.2,154.32,551,926,920.4,92.2,16282656.0,0.0,15.5284,0.074
+medium_16,orders_w4_parquet_medium_16,Q6_Multi_Dim_GroupBy,Multi-col GroupBy,5,743.4,70.97,664,820,917.0,105.8,27860115.0,0.0,26.5695,0.1267
+medium_16,orders_w4_parquet_medium_16,Q8_TopN_Sort,Top-N Sort,5,969.2,472.64,638,1782,1130.8,100.8,27859799.0,0.0,26.5692,0.1267
+small_200,orders_w4_parquet_small_200,Q1_Full_Count,Metadata / Full Count,5,832.4,249.37,572,1142,1040.4,93.2,0.0,0.0,0.0,0.0
+small_200,orders_w4_parquet_small_200,Q2_Single_Col_Sum,Column Pruning (1 col),5,666.8,55.32,605,736,822.0,91.0,24702814.0,0.0,23.5584,0.1123
+small_200,orders_w4_parquet_small_200,Q3_GroupBy_Category,Aggregation (category),5,830.4,342.68,628,1439,1004.0,114.4,26621204.0,0.0,25.388,0.1211
+small_200,orders_w4_parquet_small_200,Q4_Filter_Category,Predicate Pushdown,5,734.0,101.4,606,836,884.0,105.0,26597636.0,0.0,25.3655,0.121
+small_200,orders_w4_parquet_small_200,Q6_Multi_Dim_GroupBy,Multi-col GroupBy,5,871.8,222.87,620,1196,1036.8,102.6,27908397.0,0.0,26.6155,0.1269
+small_200,orders_w4_parquet_small_200,Q8_TopN_Sort,Top-N Sort,5,951.6,246.65,708,1354,1100.4,76.0,27909710.0,0.0,26.6168,0.1269

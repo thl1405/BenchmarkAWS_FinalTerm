@@ -1,0 +1,14 @@
+﻿CapturedAt: 2026-12-21 21:13:57 +07:00
+AccountId: 246409002077
+Region: us-east-1
+JobName: benchmark-convert-formats-5m-job
+JobRunId: jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03
+JobRunState: SUCCEEDED
+ExecutionTime: 402 seconds
+GlueVersion: 4.0
+WorkerType: G.1X
+NumberOfWorkers: 2
+MaxCapacity: 2.0
+DPUSeconds: 804.0
+StartedOn: 2026-12-19T11:33:20.999000+07:00
+CompletedOn: 2026-12-19T11:40:11.466000+07:00

@@ -1,0 +1,23 @@
+﻿{
+    "JobRun": {
+        "Id": "jr_5c39bcd6360c568e29739114c0c0bfd830d8fae9a039da034f41a30231f85d03",
+        "Attempt": 0,
+        "JobName": "benchmark-convert-formats-5m-job",
+        "JobMode": "SCRIPT",
+        "JobRunQueuingEnabled": false,
+        "StartedOn": "2026-12-19T11:33:20.999000+07:00",
+        "LastModifiedOn": "2026-12-19T11:40:11.466000+07:00",
+        "CompletedOn": "2026-12-19T11:40:11.466000+07:00",
+        "JobRunState": "SUCCEEDED",
+        "PredecessorRuns": [],
+        "AllocatedCapacity": 2,
+        "ExecutionTime": 402,
+        "Timeout": 2880,
+        "MaxCapacity": 2.0,
+        "WorkerType": "G.1X",
+        "NumberOfWorkers": 2,
+        "LogGroupName": "/aws-glue/jobs",
+        "GlueVersion": "4.0",
+        "DPUSeconds": 804.0
+    }
+}

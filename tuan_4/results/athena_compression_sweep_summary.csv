@@ -1,0 +1,27 @@
+table_name,variant_label,query_id,query_type,runs,engine_mean_ms,engine_std_ms,engine_min_ms,engine_max_ms,total_mean_ms,planning_mean_ms,scanned_mean_bytes,scanned_std_bytes,scanned_mean_mib,est_cost_usd_per_1000q
+orders_w3_avro_deflate,Avro (DEFLATE),Q2_Single_Col_Sum,Column Pruning (1 col),3,1912.0,626.22,1540,2635,2076.67,81.67,114163804.0,0.0,108.8751,0.5192
+orders_w3_avro_deflate,Avro (DEFLATE),Q4_Filter_Category,Predicate Pushdown,3,1700.67,24.42,1681,1728,1853.33,84.33,114163804.0,0.0,108.8751,0.5192
+orders_w3_avro_snappy,Avro (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,1284.0,141.0,1143,1425,1445.67,76.67,173704140.0,2504.5001497304806,165.6572,0.7899
+orders_w3_avro_snappy,Avro (Snappy),Q4_Filter_Category,Predicate Pushdown,3,1306.67,348.5,1058,1705,1538.67,86.33,173704737.33333334,2626.1748482028634,165.6577,0.7899
+orders_w3_csv_bzip2,CSV (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),3,6429.33,812.38,5893,7364,6588.33,108.0,59211338.0,0.0,56.4683,0.2693
+orders_w3_csv_bzip2,CSV (BZIP2),Q4_Filter_Category,Predicate Pushdown,3,5772.33,296.84,5484,6077,5942.0,68.33,59211338.0,0.0,56.4683,0.2693
+orders_w3_csv_gzip,CSV (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,1766.33,152.1,1633,1932,1960.0,69.67,99695876.0,0.0,95.0774,0.4534
+orders_w3_csv_gzip,CSV (GZIP),Q4_Filter_Category,Predicate Pushdown,3,1819.33,123.84,1688,1934,2009.67,55.33,99695876.0,0.0,95.0774,0.4534
+orders_w3_csv_none,CSV (None),Q2_Single_Col_Sum,Column Pruning (1 col),3,1010.33,167.26,821,1138,1160.33,97.67,388724812.0,0.0,370.7169,1.7677
+orders_w3_csv_none,CSV (None),Q4_Filter_Category,Predicate Pushdown,3,985.0,7.0,978,992,1175.33,98.33,388724812.0,0.0,370.7169,1.7677
+orders_w3_json_bzip2,JSON (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),3,28306.33,7369.86,23617,36801,28464.0,74.33,62879011.0,0.0,59.9661,0.2859
+orders_w3_json_bzip2,JSON (BZIP2),Q4_Filter_Category,Predicate Pushdown,3,25389.0,1173.31,24185,26529,25567.0,82.33,62879011.0,0.0,59.9661,0.2859
+orders_w3_json_gzip,JSON (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,4835.0,263.87,4649,5137,5002.67,71.0,125887155.0,0.0,120.0553,0.5725
+orders_w3_json_gzip,JSON (GZIP),Q4_Filter_Category,Predicate Pushdown,3,4675.67,287.37,4345,4865,4840.0,93.33,125887155.0,0.0,120.0553,0.5725
+orders_w3_orc_snappy,ORC (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,1251.33,351.66,906,1609,1470.0,113.33,24747016.0,0.0,23.6006,0.1125
+orders_w3_orc_snappy,ORC (Snappy),Q4_Filter_Category,Predicate Pushdown,3,1011.0,216.71,789,1222,1183.33,132.0,26986173.0,0.0,25.736,0.1227
+orders_w3_orc_zlib,ORC (ZLIB),Q2_Single_Col_Sum,Column Pruning (1 col),3,1304.0,742.4,836,2160,1441.0,82.0,18149277.0,0.0,17.3085,0.0825
+orders_w3_orc_zlib,ORC (ZLIB),Q4_Filter_Category,Predicate Pushdown,3,841.0,226.7,620,1073,1036.33,101.67,23130062.0,0.0,22.0585,0.1052
+orders_w3_parquet_gzip,Parquet (GZIP),Q2_Single_Col_Sum,Column Pruning (1 col),3,671.67,110.24,595,798,823.0,107.0,16464345.0,0.0,15.7016,0.0749
+orders_w3_parquet_gzip,Parquet (GZIP),Q4_Filter_Category,Predicate Pushdown,3,641.0,26.66,620,671,786.0,69.67,13182308.0,0.0,12.5716,0.0599
+orders_w3_parquet_none,Parquet (None),Q2_Single_Col_Sum,Column Pruning (1 col),3,712.33,30.62,689,747,857.33,79.67,40009305.0,0.0,38.1558,0.1819
+orders_w3_parquet_none,Parquet (None),Q4_Filter_Category,Predicate Pushdown,3,725.33,34.08,686,746,899.0,83.33,15128739.0,0.0,14.4279,0.0688
+orders_w3_parquet_snappy,Parquet (Snappy),Q2_Single_Col_Sum,Column Pruning (1 col),3,703.0,126.92,619,849,856.0,67.0,24689041.0,0.0,23.5453,0.1123
+orders_w3_parquet_snappy,Parquet (Snappy),Q4_Filter_Category,Predicate Pushdown,3,641.33,85.23,577,738,830.0,75.67,13985846.0,0.0,13.3379,0.0636
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q2_Single_Col_Sum,Column Pruning (1 col),3,1496.0,468.49,1061,1992,1683.67,777.0,24691671.0,0.0,23.5478,0.1123
+orders_w3_part_parquet_snappy,Parquet (Snappy+Part),Q4_Filter_Category,Predicate Pushdown,3,1129.0,24.43,1101,1146,1286.0,453.67,17463431.0,0.0,16.6544,0.0794

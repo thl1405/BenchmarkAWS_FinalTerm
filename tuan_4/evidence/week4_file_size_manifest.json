@@ -1,0 +1,31 @@
+{
+  "job_name": "benchmark-small-vs-compacted-job",
+  "raw_path": "s3://benchmark-raw-24110275/dataset_v3/csv/",
+  "total_rows": 5000000,
+  "layouts": [
+    {
+      "layout": "small_200",
+      "target_files": 200,
+      "method": "repartition",
+      "s3_uri": "s3://benchmark-processed-24110275/v4/file_size/small_200/",
+      "write_seconds": 26.05,
+      "row_count": 5000000
+    },
+    {
+      "layout": "medium_16",
+      "target_files": 16,
+      "method": "repartition",
+      "s3_uri": "s3://benchmark-processed-24110275/v4/file_size/medium_16/",
+      "write_seconds": 9.75,
+      "row_count": 5000000
+    },
+    {
+      "layout": "compacted_2",
+      "target_files": 2,
+      "method": "coalesce",
+      "s3_uri": "s3://benchmark-processed-24110275/v4/file_size/compacted_2/",
+      "write_seconds": 9.87,
+      "row_count": 5000000
+    }
+  ]
+}

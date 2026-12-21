@@ -1,0 +1,31 @@
+table_name,variant_label,query_id,query_type,rep,query_execution_id,state,engine_ms,total_ms,planning_ms,queue_ms,scanned_bytes
+orders_w3_csv_bzip2,CSV (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),1,a107e4cf-11c3-4bc7-91ab-93d4e755f794,SUCCEEDED,6031,6195,65,88,59211338
+orders_w3_csv_bzip2,CSV (BZIP2),Q4_Filter_Category,Predicate Pushdown,1,69007ac0-bfaa-4c54-8e5b-b615b2f90f83,SUCCEEDED,6077,6243,79,61,59211338
+orders_w3_json_bzip2,JSON (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),1,1b5db4b6-3966-4f70-89ce-6c5375129d3d,SUCCEEDED,23617,23764,77,70,62879011
+orders_w3_json_bzip2,JSON (BZIP2),Q4_Filter_Category,Predicate Pushdown,1,28834ab4-cc8d-4622-94d1-381c2335ec2b,SUCCEEDED,26529,26756,89,101,62879011
+orders_w3_parquet_none,Parquet (None),Q2_Single_Col_Sum,Column Pruning (1 col),1,09083189-7cf7-482f-bc94-df1e0a58b770,SUCCEEDED,747,883,75,59,40009305
+orders_w3_parquet_none,Parquet (None),Q4_Filter_Category,Predicate Pushdown,1,f427d331-e80a-4363-9047-4b1f63a80fa0,SUCCEEDED,746,922,94,65,15128739
+orders_w3_orc_zlib,ORC (ZLIB),Q2_Single_Col_Sum,Column Pruning (1 col),1,9684ab10-d4db-4f07-bc2e-ef4abe35cc8e,SUCCEEDED,916,1034,72,57,18149277
+orders_w3_orc_zlib,ORC (ZLIB),Q4_Filter_Category,Predicate Pushdown,1,9c194327-6e82-4f18-8d8b-fe7b57bf2212,SUCCEEDED,1073,1304,114,119,23130062
+orders_w3_avro_deflate,Avro (DEFLATE),Q2_Single_Col_Sum,Column Pruning (1 col),1,95acde6d-5007-47aa-b600-4446caac3c6b,SUCCEEDED,2635,2836,105,65,114163804
+orders_w3_avro_deflate,Avro (DEFLATE),Q4_Filter_Category,Predicate Pushdown,1,00baf9cc-c872-4745-a095-95a9da1c2c78,SUCCEEDED,1681,1830,85,59,114163804
+orders_w3_csv_bzip2,CSV (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),2,655cbd47-3979-496f-9115-272a510c7b24,SUCCEEDED,7364,7506,70,71,59211338
+orders_w3_csv_bzip2,CSV (BZIP2),Q4_Filter_Category,Predicate Pushdown,2,c55a4abd-4341-441d-a499-bb9386413822,SUCCEEDED,5484,5683,64,92,59211338
+orders_w3_json_bzip2,JSON (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),2,7a493372-49fb-4f3c-97af-94309f3dc066,SUCCEEDED,24501,24690,61,95,62879011
+orders_w3_json_bzip2,JSON (BZIP2),Q4_Filter_Category,Predicate Pushdown,2,9b8f3717-b681-4a08-b10b-5282dfd03984,SUCCEEDED,24185,24328,77,56,62879011
+orders_w3_parquet_none,Parquet (None),Q2_Single_Col_Sum,Column Pruning (1 col),2,4e90e88f-4e86-4027-8584-68f6937b9caf,SUCCEEDED,689,829,84,63,40009305
+orders_w3_parquet_none,Parquet (None),Q4_Filter_Category,Predicate Pushdown,2,20b91a90-544f-4fd3-9c6a-b1621add8703,SUCCEEDED,744,937,71,114,15128739
+orders_w3_orc_zlib,ORC (ZLIB),Q2_Single_Col_Sum,Column Pruning (1 col),2,9f0b87fb-f5b3-4a9e-9a92-bb516d7ed8aa,SUCCEEDED,2160,2320,94,59,18149277
+orders_w3_orc_zlib,ORC (ZLIB),Q4_Filter_Category,Predicate Pushdown,2,c50b9dc8-31a7-40c6-a46e-4078966f4432,SUCCEEDED,830,969,117,65,23130062
+orders_w3_avro_deflate,Avro (DEFLATE),Q2_Single_Col_Sum,Column Pruning (1 col),2,06a89651-a318-4e54-97f2-7921d5766d76,SUCCEEDED,1561,1706,67,61,114163804
+orders_w3_avro_deflate,Avro (DEFLATE),Q4_Filter_Category,Predicate Pushdown,2,22761f63-ff84-4f1f-9cd5-9e70253727bc,SUCCEEDED,1728,1873,91,64,114163804
+orders_w3_csv_bzip2,CSV (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),3,e58e4b15-d6c2-46d6-88c6-9c464ee6c51f,SUCCEEDED,5893,6064,189,63,59211338
+orders_w3_csv_bzip2,CSV (BZIP2),Q4_Filter_Category,Predicate Pushdown,3,e429b191-eb05-4619-9bbb-c7303784c1fa,SUCCEEDED,5756,5900,62,62,59211338
+orders_w3_json_bzip2,JSON (BZIP2),Q2_Single_Col_Sum,Column Pruning (1 col),3,4b2e58b8-fd9a-4478-908c-ac2ac21c9fe1,SUCCEEDED,36801,36938,85,57,62879011
+orders_w3_json_bzip2,JSON (BZIP2),Q4_Filter_Category,Predicate Pushdown,3,e39c006f-d239-4c3f-b06c-49e224f683c4,SUCCEEDED,25453,25617,81,90,62879011
+orders_w3_parquet_none,Parquet (None),Q2_Single_Col_Sum,Column Pruning (1 col),3,021c0223-8621-4299-8ad9-5adb9f531f75,SUCCEEDED,701,860,80,57,40009305
+orders_w3_parquet_none,Parquet (None),Q4_Filter_Category,Predicate Pushdown,3,9742b05e-74c8-4c79-9355-2bbf1a3b728b,SUCCEEDED,686,838,85,68,15128739
+orders_w3_orc_zlib,ORC (ZLIB),Q2_Single_Col_Sum,Column Pruning (1 col),3,b65e30dc-4abc-4496-968f-97741855be95,SUCCEEDED,836,969,80,58,18149277
+orders_w3_orc_zlib,ORC (ZLIB),Q4_Filter_Category,Predicate Pushdown,3,7e05d8e6-9593-46fd-bb13-a9c60c88e965,SUCCEEDED,620,836,74,101,23130062
+orders_w3_avro_deflate,Avro (DEFLATE),Q2_Single_Col_Sum,Column Pruning (1 col),3,1a51a24f-b109-40dd-b250-bf7d0f25c108,SUCCEEDED,1540,1688,73,64,114163804
+orders_w3_avro_deflate,Avro (DEFLATE),Q4_Filter_Category,Predicate Pushdown,3,e24cfea0-e38d-4811-8966-e4b300b49766,SUCCEEDED,1693,1857,77,94,114163804

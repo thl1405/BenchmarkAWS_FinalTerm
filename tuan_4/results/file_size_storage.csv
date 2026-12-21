@@ -1,0 +1,4 @@
+layout,table_name,object_count,total_bytes,total_mib,avg_file_kib,observed_rows,matches_5m,glue_write_seconds,s3_uri
+small_200,orders_w4_parquet_small_200,200,95218981,90.81,464.94,5000000,True,26.05,s3://benchmark-processed-24110275/v4/file_size/small_200/
+medium_16,orders_w4_parquet_medium_16,16,83636063,79.76,5104.74,5000000,True,9.75,s3://benchmark-processed-24110275/v4/file_size/medium_16/
+compacted_2,orders_w4_parquet_compacted_2,2,80571791,76.84,39341.69,5000000,True,9.87,s3://benchmark-processed-24110275/v4/file_size/compacted_2/
