@@ -28,3 +28,6 @@ tuan_1/data_local/
 tuan_2/data_local/
 tuan_3/data_local/
 tuan_4/data_local/
+
+# Personal demo narration scripts stay local
+tuan_4/docs/VIDEO_DEMO_SCRIPT.md
