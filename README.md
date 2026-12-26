@@ -31,7 +31,7 @@
 | Nội dung | Tài liệu hoặc dữ liệu |
 | --- | --- |
 | Hồ sơ Tuần 1 | [Trang Tuần 1](tuan_1/README.md) · [Markdown](tuan_1/docs/FINAL_REPORT.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx) |
-| Hồ sơ Tuần 2 | [Trang Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py) |
+| Hồ sơ Tuần 2 | [Trang Tuần 2](tuan_2/README.md) · [Markdown](tuan_2/docs/FINAL_REPORT.md) · [PDF](tuan_2/docs/Bao_cao_Tuan_2_24110275.pdf) · [Word](tuan_2/docs/Bao_cao_Tuan_2_24110275.docx) · [Excel](tuan_2/docs/Du_lieu_phan_tich_Tuan_2_24110275.xlsx) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py) |
 | Tổng kết toàn đồ án | [Báo cáo tổng kết Phase 1, khuyến nghị & hướng mở rộng Phase 2–3](docs/FINAL_PROJECT_REPORT.md) |
 | Hồ sơ Tuần 4 | [Trang Tuần 4](tuan_4/README.md) · [Báo cáo Tuần 4](tuan_4/docs/FINAL_REPORT.md) · [Cost Report](tuan_4/docs/COST_REPORT.md) · [Cleanup Checklist](tuan_4/docs/SESSION_CHECKLIST.md) |
 | CSV và biểu đồ Tuần 4 | [Official 8Q×3reps](tuan_4/results/athena_official_8q_3reps_summary.csv) · [Codec Sweep](tuan_4/results/athena_compression_sweep_summary.csv) · [Small vs Compacted](tuan_4/results/athena_small_vs_compacted_summary.csv) · [5 biểu đồ PNG](tuan_4/results/charts/) |
@@ -209,7 +209,7 @@ Sau 4 tuần (**37,50 giờ công xác nhận**), Phase 1 đã hoàn chỉnh tr�
 - [Báo cáo tổng kết toàn đồ án (Phase 1 & lộ trình Phase 2–3)](docs/FINAL_PROJECT_REPORT.md)
 - [Hồ sơ và kết quả Tuần 4](tuan_4/README.md) · [Cost Report](tuan_4/docs/COST_REPORT.md) · [Cleanup Checklist](tuan_4/docs/SESSION_CHECKLIST.md)
 - [Hồ sơ và kết quả Tuần 3](tuan_3/README.md) · [Báo cáo kỹ thuật Tuần 3](tuan_3/docs/FINAL_REPORT.md) · [Security Audit](tuan_3/docs/SECURITY_AUDIT.md) · [CloudFormation IaC](tuan_3/infrastructure/benchmark-stack.json)
-- [Hồ sơ và kết quả Tuần 2](tuan_2/README.md) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py)
+- [Hồ sơ và kết quả Tuần 2](tuan_2/README.md) · [PDF](tuan_2/docs/Bao_cao_Tuan_2_24110275.pdf) · [Word](tuan_2/docs/Bao_cao_Tuan_2_24110275.docx) · [Excel](tuan_2/docs/Du_lieu_phan_tich_Tuan_2_24110275.xlsx) · [Báo cáo kỹ thuật Tuần 2](tuan_2/docs/FINAL_REPORT.md) · [Glue ETL PySpark](tuan_2/glue/convert_formats_job.py)
 - [Hồ sơ và kết quả Tuần 1](tuan_1/README.md) · [PDF](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.pdf) · [Word](tuan_1/docs/Bao_cao_tuan_1_Dien_toan_dam_may_24110275.docx) · [Excel](tuan_1/docs/Bao_cao_tuan_1_Du_lieu_Athena_24110275.xlsx)
 - [Báo cáo kỹ thuật Tuần 1](tuan_1/docs/FINAL_REPORT.md)
 - [Nhật ký công việc Tuần 1 (9,5 giờ)](tuan_1/docs/WORKLOG.md) · [CSV](tuan_1/worklog.csv)

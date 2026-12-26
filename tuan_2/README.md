@@ -74,6 +74,10 @@ Tuần 2 đã triển khai và kiểm chứng thành công trọn vẹn pipeline
 
 **Tuần 3 (18/12 – 25/12)** sẽ tích hợp giám sát **Amazon CloudWatch** (metrics của Glue Job và Athena Workgroup), rà soát bảo mật/IAM/Tags và tự động hóa hạ tầng dưới dạng **IaC (CloudFormation)**.
 
+## Các bản lưu bổ sung
+
+[Báo cáo chi tiết trên GitHub](docs/FINAL_REPORT.md) · [PDF](docs/Bao_cao_Tuan_2_24110275.pdf) · [Word](docs/Bao_cao_Tuan_2_24110275.docx) · [Excel số liệu và biểu đồ](docs/Du_lieu_phan_tich_Tuan_2_24110275.xlsx)
+
 ## Liên kết minh chứng để sao chép
 
 - **Báo cáo kỹ thuật Tuần 2:** [tuan_2/docs/FINAL_REPORT.md](docs/FINAL_REPORT.md)
